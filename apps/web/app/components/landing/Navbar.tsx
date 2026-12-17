@@ -51,7 +51,7 @@ export function Navbar({ className, showNavLinks = true, showThemeToggle = true 
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-all duration-150 font-medium"
+                  className="flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-all duration-150 font-medium whitespace-nowrap shrink-0"
                 >
                   {link.label}
                 </Link>
@@ -66,13 +66,13 @@ export function Navbar({ className, showNavLinks = true, showThemeToggle = true 
               <>
                 <Link
                   href="/dashboard"
-                  className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm px-4 py-2 rounded-lg transition-all duration-200"
+                  className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm px-4 py-2 rounded-lg transition-all duration-200 whitespace-nowrap shrink-0"
                 >
                   Dashboard <ArrowRight size={14} />
                 </Link>
                 <Link href="/dashboard/profile" className="w-8 h-8 rounded-full ring-2 ring-emerald-500/30 overflow-hidden bg-emerald-500/10 flex items-center justify-center">
                   {user?.image ? (
-                    <img src={user.image} alt="Avatar" className="w-full h-full object-cover" />
+                    <img src={user.image} alt="Avatar" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                   ) : (
                     <span className="text-emerald-400 text-xs font-bold">{user?.name?.charAt(0) || 'U'}</span>
                   )}
@@ -82,13 +82,13 @@ export function Navbar({ className, showNavLinks = true, showThemeToggle = true 
               <>
                 <Link
                   href="/sign-in"
-                  className="text-muted-foreground hover:text-foreground text-sm font-medium px-3 py-2 transition-colors"
+                  className="text-muted-foreground hover:text-foreground text-sm font-medium px-3 py-2 transition-colors whitespace-nowrap shrink-0"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/sign-up"
-                  className="flex items-center gap-1.5 bg-transparent hover:bg-accent border border-border hover:border-foreground/50 text-foreground text-sm font-semibold px-4 py-2 rounded-lg transition-all duration-200"
+                  className="flex items-center gap-1.5 bg-transparent hover:bg-accent border border-border hover:border-foreground/50 text-foreground text-sm font-semibold px-4 py-2 rounded-lg transition-all duration-200 whitespace-nowrap shrink-0"
                 >
                   Get Started <ArrowRight size={13} />
                 </Link>

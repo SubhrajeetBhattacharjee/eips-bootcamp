@@ -8,7 +8,7 @@ import { DashboardShell } from '@/app/components/dashboard/DashboardShell';
 import LoadingScreen from '@/app/components/ui/LoadingScreen';
 import { CompetitionsList } from '@/app/components/competitions/CompetitionsList';
 import { CompetitionItem } from '@/app/lib/competitions';
-import { Trophy, Swords, Zap, RefreshCw } from 'lucide-react';
+import { Trophy, Swords, Zap, RefreshCw, ShieldCheck } from 'lucide-react';
 
 export default function CompetitionsPage() {
   const router = useRouter();
@@ -50,7 +50,7 @@ export default function CompetitionsPage() {
   }, [isPending, isSignedIn, user?.id, router, loadCompetitions]);
 
   if (isPending || (loading && competitions.length === 0)) {
-    return <LoadingScreen text="Loading weekly competitive arenas..." />;
+    return <LoadingScreen text="Loading weekly challenges..." />;
   }
 
   if (error) {
@@ -81,7 +81,7 @@ export default function CompetitionsPage() {
             <div className="flex items-center gap-2 mb-1">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-muted-foreground">
-                Competitive Learning // CodeChef Style
+                Timed Challenges · Weekly Contests
               </span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-black text-foreground tracking-tight">
@@ -105,8 +105,8 @@ export default function CompetitionsPage() {
               href="/dashboard/leagues"
               className="px-3.5 py-2 rounded-xl bg-card hover:bg-accent border border-border text-foreground font-semibold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
             >
+              <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400" />
               <span>Weekly Leagues</span>
-              <span>🛡️</span>
             </Link>
           </div>
         </div>

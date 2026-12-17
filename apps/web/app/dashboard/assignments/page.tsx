@@ -54,7 +54,7 @@ export default function AssignmentsPage() {
       <DashboardShell>
         <div className="flex items-center justify-center h-96">
           <div className="w-full flex items-center justify-center py-20">
-            <LoadingScreen text="LOADING ASSIGNMENTS..." fullScreen={false} />
+            <LoadingScreen text="Loading your assignments..." fullScreen={false} />
           </div>
         </div>
       </DashboardShell>
@@ -153,16 +153,13 @@ export default function AssignmentsPage() {
                 </div>
 
               <div className="mb-6">
-                <h1 className="text-4xl font-bold mb-3 bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+                <h1 className="text-4xl font-black mb-3 text-foreground tracking-tight">
                   My Assignments
                 </h1>
                 <p className="text-muted-foreground text-lg">
                   Complete challenges, submit EIPs, and earn XP rewards.
                 </p>
               </div>
-
-              {/* Glow effect background */}
-              <div className="absolute -top-40 -right-40 w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl opacity-30 pointer-events-none" />
             </div>
 
             {/* Stats Grid */}
@@ -209,7 +206,7 @@ export default function AssignmentsPage() {
                             You need to subscribe to modules in the Marketplace to see related assignments.
                           </p>
                           <Link href="/dashboard/marketplace">
-                            <button className="px-6 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold rounded-lg transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+                            <button className="px-6 py-2.5 bg-[#064a3a] hover:bg-[#043328] dark:bg-[#61d9b9] dark:hover:bg-[#48d6b2] text-white dark:text-[#06100e] font-bold rounded-lg transition-all shadow-md cursor-pointer">
                               Go to Marketplace
                             </button>
                           </Link>

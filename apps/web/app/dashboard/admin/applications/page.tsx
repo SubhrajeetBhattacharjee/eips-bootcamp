@@ -172,7 +172,7 @@ export default function ApplicationsPage() {
   };
 
   if (loading) {
-    return <LoadingScreen text="LOADING APPLICATIONS..." />;
+    return <LoadingScreen text="Loading applications..." />;
   }
 
   // Bypassed Login Admin for Testing

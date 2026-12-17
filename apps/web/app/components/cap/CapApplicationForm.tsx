@@ -101,18 +101,8 @@ export default function CapApplicationForm({ onSubmitted }: Props) {
 
   return (
     <div className="w-full max-w-3xl mx-auto relative min-h-[500px] flex flex-col justify-center">
-      {/* Dynamic Background Glow based on step */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-lg blur-[120px] rounded-full pointer-events-none transition-all duration-1000"
-        style={{
-          background: step === 1 ? 'rgba(52, 211, 153, 0.15)' : 
-                      step === 4 ? 'rgba(59, 130, 246, 0.15)' : 
-                      'rgba(16, 185, 129, 0.1)'
-        }}
-      />
-
       <div
-        className="relative z-10 rounded-3xl border border-white/[0.08] overflow-hidden transition-all duration-500 bg-background/40 backdrop-blur-3xl shadow-2xl"
+        className="relative z-10 rounded-2xl border-2 border-[#dcdad3] dark:border-white/20 overflow-hidden transition-all duration-300 bg-card shadow-[5px_5px_0px_#0e7955]"
       >
         {/* Progress Bar */}
         {step > 1 && (
@@ -133,7 +123,7 @@ export default function CapApplicationForm({ onSubmitted }: Props) {
                 <Trophy className="w-12 h-12 text-emerald-400" />
               </div>
               
-              <h2 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-foreground via-emerald-500 to-emerald-400 tracking-tight">
+              <h2 className="text-4xl sm:text-5xl font-extrabold text-foreground tracking-tight">
                 Become a Campus Ambassador
               </h2>
               

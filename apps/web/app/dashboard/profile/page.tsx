@@ -128,7 +128,7 @@ export default function ProfilePage() {
     return (
       <DashboardShell>
         <div className="flex items-center justify-center min-h-[500px]">
-          <LoadingScreen text="LOADING PROFILE..." fullScreen={false} />
+          <LoadingScreen text="Loading your profile..." fullScreen={false} />
         </div>
       </DashboardShell>
     );
@@ -178,7 +178,7 @@ export default function ProfilePage() {
                     href="/dashboard/cap"
                     className="px-3 py-1.5 rounded-xl bg-card hover:bg-accent border border-border text-foreground text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs"
                   >
-                    <span>Fellowship</span>
+                    <span>CAP Status</span>
                     <span>🎓</span>
                   </Link>
                 </div>

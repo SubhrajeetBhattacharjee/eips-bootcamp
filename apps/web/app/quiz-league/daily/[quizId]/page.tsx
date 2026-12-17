@@ -307,43 +307,11 @@ function DailyQuizContent({
 
   // Fetch Quiz
   useEffect(() => {
-    // Instant cache-first load
     try {
-      const cached = sessionStorage.getItem(`ethshala_quiz_${quizId}`);
-      if (cached) {
-        const data = JSON.parse(cached);
-        if (data?.quiz) {
-          setQuiz(data.quiz);
-          setTimerSeconds((data.quiz.durationMinutes || 5) * 60);
-
-          if (data.quiz?.questions) {
-            const initialOrders: Record<string, string[]> = {};
-            data.quiz.questions.forEach((q: Question) => {
-              if (q.type === 'CODE_ORDERING') {
-                initialOrders[q.id] = q.options.map((o) => o.id);
-              }
-            });
-            setOrderAnswers(initialOrders);
-          }
-
-          if (data.alreadySubmitted && data.attempt && !isPractice) {
-            setResult({
-              score: data.attempt.score,
-              pointsEarned: data.attempt.pointsEarned,
-              totalQuestions: data.attempt.totalQuestions,
-              correctAnswers: data.attempt.correctAnswers,
-              timeSpentSeconds: data.attempt.timeSpentSeconds,
-              breakdown: data.attempt.userAnswers,
-              isPractice: false,
-            });
-            setGameState('RESULTS');
-          }
-          setLoading(false);
-        }
-      }
+      sessionStorage.removeItem(`ethshala_quiz_${quizId}`);
     } catch {}
 
-    fetch(`/api/quiz-league/quiz/${quizId}`)
+    fetch(`/api/quiz-league/quiz/${quizId}`, { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (data.error) {
@@ -351,10 +319,6 @@ function DailyQuizContent({
         } else {
           setQuiz(data.quiz);
           setTimerSeconds((data.quiz.durationMinutes || 5) * 60);
-
-          try {
-            sessionStorage.setItem(`ethshala_quiz_${quizId}`, JSON.stringify(data));
-          } catch {}
 
           if (data.quiz?.questions) {
             const initialOrders: Record<string, string[]> = {};

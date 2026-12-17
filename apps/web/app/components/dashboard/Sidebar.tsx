@@ -21,11 +21,12 @@ import {
   BarChart2,
   ClipboardList,
   Zap,
-  ChevronRight,
   PanelLeftClose,
   PanelLeftOpen,
   Wallet,
   CreditCard,
+  Gamepad2,
+  GraduationCap,
 } from 'lucide-react';
 
 interface NavItem {
@@ -43,9 +44,11 @@ interface SidebarProps {
 
 const mainNav: NavItem[] = [
   { label: 'Dashboard', href: '/dashboard', icon: <LayoutDashboard size={18} /> },
+  { label: 'Arcade Hub', href: '/dashboard/arcade', icon: <Gamepad2 size={18} /> },
   { label: 'Wallet & Coins', href: '/dashboard/wallet', icon: <Wallet size={18} /> },
   { label: 'My Modules', href: '/dashboard/my-modules', icon: <Layers size={18} /> },
   { label: 'Course Catalog', href: '/dashboard/marketplace', icon: <BookOpen size={18} /> },
+  { label: 'Cohort', href: '/dashboard/cohort', icon: <GraduationCap size={18} /> },
   { label: 'Assignments', href: '/dashboard/assignments', icon: <FileText size={18} /> },
   { label: 'Workshops', href: '/dashboard/events', icon: <Video size={18} /> },
   { label: 'Quiz League', href: '/quiz-league', icon: <Flame size={18} /> },
@@ -54,7 +57,7 @@ const mainNav: NavItem[] = [
 ];
 
 const capNav: NavItem[] = [
-  { label: 'Campus Fellowship', href: '/dashboard/cap', icon: <BadgeCheck size={18} /> },
+  { label: 'CAP Status', href: '/dashboard/cap', icon: <BadgeCheck size={18} /> },
   { label: 'Referrals', href: '/dashboard/referrals', icon: <Users size={18} /> },
 ];
 
@@ -71,13 +74,13 @@ const adminNav: NavItem[] = [
 function NavSection({
   title,
   items,
-  pathname,
+  activeHref,
   collapsed,
   onMobileClose,
 }: {
   title: string;
   items: NavItem[];
-  pathname: string;
+  activeHref: string | null;
   collapsed: boolean;
   onMobileClose?: () => void;
 }) {
@@ -91,10 +94,7 @@ function NavSection({
 
       <ul className="space-y-0.5">
         {items.map((item) => {
-          const active =
-            item.href === '/dashboard'
-              ? pathname === '/dashboard'
-              : pathname.startsWith(item.href);
+          const active = item.href === activeHref;
 
           return (
             <li key={item.href}>
@@ -104,34 +104,28 @@ function NavSection({
                 onClick={onMobileClose}
                 className={`flex items-center ${
                   collapsed ? 'justify-center' : 'gap-3'
-                } px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ease-out hover:translate-x-0.5 group ${
+                } px-3 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ease-out hover:translate-x-0.5 group ${
                   active
-                    ? 'bg-primary/10 text-primary dark:text-emerald-400 font-semibold border border-primary/25 shadow-xs'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-accent'
+                    ? 'bg-[#064a3a] text-white dark:bg-[#61d9b9] dark:text-[#06100e] shadow-[3px_3px_0px_#f8bd36] border border-[#064a3a] dark:border-[#61d9b9]'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-[#f7f8f2] dark:hover:bg-white/5'
                 }`}
               >
                 <span
                   className={`transition-colors ${
                     active
-                      ? 'text-primary dark:text-emerald-400'
-                      : 'text-muted-foreground group-hover:text-primary dark:group-hover:text-emerald-400'
+                      ? 'text-[#ffd359] dark:text-[#06100e]'
+                      : 'text-muted-foreground group-hover:text-[#075945] dark:group-hover:text-[#61d9b9]'
                   }`}
                 >
                   {item.icon}
                 </span>
                 <span
-                  className={`transition-all duration-300 overflow-hidden ${
+                  className={`transition-all duration-300 overflow-hidden whitespace-nowrap ${
                     collapsed ? 'w-0 opacity-0' : 'w-auto opacity-100'
                   }`}
                 >
                   {item.label}
                 </span>
-                {active && !collapsed && (
-                  <ChevronRight
-                    size={14}
-                    className="ml-auto text-primary/60 dark:text-emerald-400/60"
-                  />
-                )}
               </Link>
             </li>
           );
@@ -156,23 +150,33 @@ export function Sidebar({
     (user as any)?.role?.role === 'ADMIN' ||
     (user as any)?.role?.role === 'admin';
 
+  const allNavItems = [...mainNav, ...capNav, ...(isAdmin ? adminNav : [])];
+  const activeHref =
+    allNavItems
+      .filter((item) =>
+        item.href === '/dashboard'
+          ? pathname === '/dashboard'
+          : pathname === item.href || pathname.startsWith(`${item.href}/`)
+      )
+      .sort((a, b) => b.href.length - a.href.length)[0]?.href ?? null;
+
   return (
     <>
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-[#075945]/20 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-[#06100e]/50 z-40 lg:hidden"
           onClick={onMobileClose}
         />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-full bg-card/95 backdrop-blur-xl border-r border-border z-50 
+        className={`fixed top-0 left-0 h-full bg-[#fdfdfc] dark:bg-[#06100e] border-r-2 border-[#e5e7eb] dark:border-white/15 z-50 
           flex flex-col 
           transition-all duration-300 ease-in-out
-          ${collapsed ? 'lg:w-[72px]' : 'lg:w-[220px]'}
-          w-[220px]
+          ${collapsed ? 'lg:w-[72px]' : 'lg:w-[244px]'}
+          w-[244px]
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         <div
@@ -221,14 +225,14 @@ export function Sidebar({
           <NavSection
             title="Curriculum"
             items={mainNav}
-            pathname={pathname}
+            activeHref={activeHref}
             collapsed={collapsed}
             onMobileClose={onMobileClose}
           />
           <NavSection
             title="Campus Community"
             items={capNav}
-            pathname={pathname}
+            activeHref={activeHref}
             collapsed={collapsed}
             onMobileClose={onMobileClose}
           />
@@ -236,7 +240,7 @@ export function Sidebar({
             <NavSection
               title="Admin"
               items={adminNav}
-              pathname={pathname}
+              activeHref={activeHref}
               collapsed={collapsed}
               onMobileClose={onMobileClose}
             />

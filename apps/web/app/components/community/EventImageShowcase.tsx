@@ -45,10 +45,6 @@ const eventImages = [
 export function EventImageShowcase() {
   return (
     <div className="relative w-full">
-      {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#61d9b9]/10 blur-[140px]" />
-      <div className="pointer-events-none absolute -left-20 -bottom-20 h-96 w-96 rounded-full bg-[#f8bd36]/5 blur-[140px]" />
-
       {/* Header */}
       <div className="relative z-10 mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end border-b border-white/10 pb-8">
         <div>
@@ -67,7 +63,7 @@ export function EventImageShowcase() {
             A closer look at the rooms where the network comes alive.
           </h2>
         </div>
-        <p className="max-w-xs text-sm sm:text-base leading-relaxed text-white/70 font-medium">
+        <p className="max-w-md text-sm sm:text-base leading-relaxed text-white/70 font-medium">
           Snapshots from technical workshops, hackathons, and community meetups across our campus network.
         </p>
       </div>

@@ -191,9 +191,9 @@ export function CampusArena({
                     className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl hover:bg-accent/60 transition-all duration-200"
                   >
                     <div className="flex items-center gap-3.5">
-                      <div className="w-13 h-13 rounded-xl border flex flex-col items-center justify-center font-bold leading-none shrink-0 shadow-xs bg-[#bbf7d0] dark:bg-[#064e3b]/70 text-emerald-900 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700">
+                      <div className="w-13 h-13 rounded-xl border border-black/10 flex flex-col items-center justify-center font-bold leading-none shrink-0 shadow-xs bg-[#ffd359] text-[#111]">
                         <span className="text-base font-black">{day}</span>
-                        <span className="text-[9px] uppercase font-mono tracking-wider mt-0.5">{month}</span>
+                        <span className="text-[9px] uppercase font-mono tracking-wider mt-0.5 text-[#333]">{month}</span>
                       </div>
 
                       <div>
@@ -219,7 +219,7 @@ export function CampusArena({
                 );
               })
             ) : (
-              <div className="p-5 rounded-2xl border border-border/70 bg-card/60 backdrop-blur-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="p-5 rounded-2xl border-2 border-[#dcdad3] dark:border-white/15 bg-card shadow-[4px_4px_0px_#0e7955] dark:shadow-[4px_4px_0px_rgba(97,217,185,0.25)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
                     <Calendar size={18} />

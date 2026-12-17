@@ -25,35 +25,21 @@ export default function AuthLayout({
         }} 
       />
 
-      {/* 2. Soft Ambient Green & Amber Lighting */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
-        <div className="absolute -top-24 left-1/3 -translate-x-1/2 h-[550px] w-[850px] rounded-full bg-[#075945]/12 blur-[160px]" />
-        <div className="absolute top-36 right-10 h-80 w-80 rounded-full bg-[#f8bd36]/10 blur-[150px]" />
-        <div className="absolute bottom-32 left-10 h-72 w-72 rounded-full bg-[#61d9b9]/12 blur-[140px]" />
-      </div>
-
-      {/* Global Navbar without Theme Toggle */}
-      <Navbar
-        className="backdrop-blur-xl border-b border-border z-50 bg-[#fcfbf7]/90 text-[#121815]"
-        showNavLinks={true}
-        showThemeToggle={false}
-      />
-
       {/* Main Content Area */}
       <main className="mt-16 flex-grow flex flex-col items-center justify-start pt-6 sm:pt-8 lg:pt-10 pb-16 px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="w-full max-w-[1120px] mx-auto flex flex-col items-center">
           
           {/* Top Header */}
-          <div className="text-center max-w-3xl mb-6 sm:mb-8">
+          <div className="text-center max-w-5xl mb-6 sm:mb-8">
             
             {/* Pulse Badge */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#075945]/20 bg-[#075945]/10 px-4 py-1.5 backdrop-blur-md mb-3 shadow-xs">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#075945]/25 bg-[#d8f0dd] px-4 py-1.5 mb-3 shadow-xs">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#075945] opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#075945]" />
               </span>
               <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#075945]">
-                Student On-Ramp
+                Student Community
               </span>
               <span className="text-[#333]/30 text-xs">·</span>
               <span className="text-[11px] font-semibold text-[#444]">
@@ -63,23 +49,23 @@ export default function AuthLayout({
 
             {/* Headline */}
             <h1 className="font-sans text-[clamp(1.85rem,3.4vw,2.75rem)] font-black leading-[1.12] tracking-tight text-[#111]">
-              Demystifying Ethereum governance{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#075945] via-[#0e7955] to-[#d97706]">
-                for student builders.
+              Learn Ethereum protocols &amp; EIPs{' '}
+              <span className="text-[#075945]">
+                with fellow student builders.
               </span>
             </h1>
 
             {/* Subtitle */}
-            <p className="mt-2 text-sm sm:text-base text-[#555] font-medium leading-relaxed max-w-2xl mx-auto">
-              Hands-on EIP labs, protocol governance tracks, and campus peers guiding you from your first smart contract to protocol governance.
+            <p className="mt-2 text-sm sm:text-base text-[#555] font-medium leading-relaxed max-w-3xl mx-auto">
+              Structured Ethereum &amp; EIP courses, daily quizzes, interactive mini-games, and campus workshops built to help students learn and grow together.
             </p>
           </div>
 
           {/* Unified Divided Box: Form on one side, Waving Student on the other */}
-          <div className="w-full bg-white/95 backdrop-blur-md rounded-3xl border border-gray-200/90 shadow-[0_20px_60px_rgba(7,89,69,0.08)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div className="w-full bg-white rounded-3xl border-2 border-[#dcdad3] shadow-[5px_5px_0px_#0e7955] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             
             {/* Side A: Waving Student & Campus Community Stage */}
-            <div className="lg:col-span-6 bg-gradient-to-b from-[#faf9f5] to-[#f4f2ea] p-6 sm:p-8 flex flex-col justify-between items-center border-b lg:border-b-0 lg:border-r border-gray-200/80 relative">
+            <div className="lg:col-span-6 bg-[#f7f8f2] p-6 sm:p-8 flex flex-col justify-between items-center border-b lg:border-b-0 lg:border-r border-[#dcdad3] relative">
               
               {/* Top tag */}
               <div className="w-full flex items-center justify-between text-xs font-mono text-[#666] mb-2">
@@ -88,7 +74,7 @@ export default function AuthLayout({
                   Live Campus Cohort
                 </span>
                 <span className="text-[11px] text-[#888]">
-                  EVM &amp; EIP Labs
+                  Courses &amp; Quizzes
                 </span>
               </div>
 
@@ -102,15 +88,15 @@ export default function AuthLayout({
                 <div className="flex flex-wrap justify-center gap-4 text-xs font-semibold text-[#444]">
                   <div className="flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-[#075945]" />
-                    Zero Paywalls
+                    Structured Courses
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-[#f8bd36]" />
-                    Developer Labs
+                    Quizzes &amp; Arcade
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-[#075945]" />
-                    Campus Mentorship
+                    Campus Workshops
                   </div>
                 </div>
 
@@ -157,7 +143,7 @@ export default function AuthLayout({
           <div className="max-w-[1360px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono">
             <div className="flex items-center gap-2 text-[#61d9b9]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#61d9b9] animate-pulse" />
-              <span>Ethereum Protocol &amp; Governance Education</span>
+              <span>Learn Ethereum &amp; EIPs Together</span>
             </div>
             <div className="text-white/40 text-[11px]">
               ETHShala · Built by Avarch · Ethereum Education

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { GraduationCap, MapPin, Users, ArrowRight, Sparkles } from 'lucide-react';
+import { GraduationCap, MapPin, Users, ArrowRight } from 'lucide-react';
 import { gsap } from 'gsap';
 
 interface Event {
@@ -64,8 +64,8 @@ export const EventsSection: React.FC = () => {
   const [selectedType, setSelectedType] = useState<string>('all');
   const cardsRef = useRef<HTMLDivElement>(null);
 
-  const filteredEvents = selectedType === 'all' 
-    ? events 
+  const filteredEvents = selectedType === 'all'
+    ? events
     : events.filter(e => e.type.includes(selectedType));
 
   useEffect(() => {
@@ -80,13 +80,9 @@ export const EventsSection: React.FC = () => {
 
   return (
     <div className="relative w-full">
-      {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute -left-20 top-1/4 h-80 w-80 rounded-full bg-[#075945]/8 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-[#f8bd36]/10 blur-[130px]" />
-
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-[#075945]/12">
-        <div className="max-w-2xl">
+        <div className="max-w-3xl">
           <div className="flex items-center gap-2 mb-3">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#075945]/10 text-[#075945] border border-[#075945]/20">
               <GraduationCap size={15} />
@@ -106,7 +102,7 @@ export const EventsSection: React.FC = () => {
           <h2 className="font-sans text-[clamp(2.5rem,5vw,4rem)] font-black leading-[1.02] tracking-tight text-[#111]">
             College Events
           </h2>
-          <p className="mt-4 text-[16px] sm:text-[18px] text-[#555] max-w-xl font-medium leading-relaxed">
+          <p className="mt-4 text-[16px] sm:text-[18px] text-[#555] max-w-2xl font-medium leading-relaxed">
             Hands-on bootcamps, technical workshops, and hackathons bringing Ethereum education directly to campus classrooms.
           </p>
         </div>
@@ -117,11 +113,10 @@ export const EventsSection: React.FC = () => {
             <button
               key={type}
               onClick={() => setSelectedType(type)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize transition-all duration-200 ${
-                selectedType === type
-                  ? 'bg-[#075945] text-white shadow-[4px_4px_0px_#61d9b9]'
-                  : 'bg-white text-[#444] hover:bg-[#f7f8f2] border border-[#075945]/15'
-              }`}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize transition-all duration-200 ${selectedType === type
+                ? 'bg-[#075945] text-white shadow-[4px_4px_0px_#61d9b9]'
+                : 'bg-white text-[#444] hover:bg-[#f7f8f2] border border-[#075945]/15'
+                }`}
             >
               {type === 'all' ? 'All Events' : type}
             </button>
@@ -134,7 +129,7 @@ export const EventsSection: React.FC = () => {
         {filteredEvents.map((event) => (
           <article
             key={event.id}
-            className="group flex flex-col rounded-2xl border border-[#075945]/12 bg-white overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-[#075945]/40 shadow-[5px_5px_0px_rgba(7,89,69,0.10)]"
+            className="flex flex-col rounded-2xl border border-[#075945]/12 bg-white overflow-hidden shadow-[5px_5px_0px_rgba(7,89,69,0.10)]"
           >
             {/* Event Poster Image with Aspect Ratio and Zoom Effect */}
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/40">
@@ -148,7 +143,7 @@ export const EventsSection: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
               {/* Floating Date Badge */}
-              <div className="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-xl bg-black/70 backdrop-blur-md border border-white/20 px-3 py-1.5 shadow-lg">
+              <div className="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-xl bg-[#0a1a16]/90 border border-white/20 px-3 py-1.5 shadow-lg">
                 <span className="block text-base font-black text-[#ffd359] leading-none">
                   {event.day}
                 </span>
@@ -159,7 +154,7 @@ export const EventsSection: React.FC = () => {
 
               {/* Event Type Chip */}
               <div className="absolute top-3.5 right-3.5">
-                <span className="rounded-full border border-white/20 bg-black/60 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#61d9b9] backdrop-blur-md">
+                <span className="rounded-full border border-white/20 bg-[#0a1a16]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#61d9b9]">
                   {event.type}
                 </span>
               </div>

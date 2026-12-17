@@ -18,9 +18,7 @@ export const LearningProgressWidget = ({ stats }: { stats?: any }) => {
 
       <div className="flex-1 flex flex-col items-center justify-center gap-6">
         {/* Circular progress */}
-        <div className="relative group">
-          {/* Hover glow */}
-          <div className="absolute inset-0 bg-emerald-500/0 group-hover:bg-emerald-500/10 rounded-full blur-xl transition-all duration-300" />
+        <div className="relative">
           
           <svg width="140" height="140" viewBox="0 0 140 140" className="-rotate-90 relative z-10">
             {/* Track */}

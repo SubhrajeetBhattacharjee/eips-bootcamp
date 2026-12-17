@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     "Campus Ambassador Program",
     "Quiz League",
     "Web3 Student Builders",
-    "EVM Labs"
+    "EVM Fundamentals"
   ],
   authors: [{ name: "ETHShala Team" }],
   openGraph: {
@@ -89,7 +89,7 @@ const jsonLdOrganization = {
     "https://x.com/Its_EthShala",
     "https://www.linkedin.com/company/ethshala/",
   ],
-  description: "Open Ethereum Education platform for student builders, protocol governance tracks, EVM labs, and campus cohorts.",
+  description: "Open Ethereum Education platform for student builders, protocol governance tracks, structured courses, and campus cohorts.",
   knowsAbout: [
     "Ethereum",
     "Ethereum Improvement Proposals (EIPs)",

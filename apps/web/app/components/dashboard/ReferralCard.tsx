@@ -32,42 +32,42 @@ export function ReferralCard({ referralsCount, xp, referralCode }: ReferralCardP
   };
 
   return (
-    <div className="flex flex-col h-full p-5 sm:p-6 bg-white/85 backdrop-blur-md border border-[#075945]/15 rounded-2xl shadow-xs hover:border-[#075945]/30 transition-all">
+    <div className="flex flex-col h-full p-5 sm:p-6 bg-card text-card-foreground border-2 border-[#dcdad3] dark:border-white/15 rounded-2xl shadow-[4px_4px_0px_#0e7955] dark:shadow-[4px_4px_0px_rgba(97,217,185,0.25)]">
       <div className="mb-4">
-        <h3 className="text-[#171a18] font-bold text-base">Your Referral Code</h3>
-        <p className="text-[#6b7280] text-xs mt-0.5">Share your code and earn XP</p>
+        <h3 className="text-foreground font-bold text-base">Your Referral Code</h3>
+        <p className="text-muted-foreground text-xs mt-0.5">Share your code and earn XP</p>
       </div>
 
       {/* Referral code input */}
       <div className="flex items-center gap-2 mb-5">
-        <div className="flex-1 bg-[#075945]/5 border border-[#075945]/20 rounded-xl px-4 py-2.5 flex items-center">
-          <span className="text-[#075945] font-bold text-sm font-mono tracking-widest">
+        <div className="flex-1 bg-[#f7f8f2] dark:bg-[#06100e] border border-border rounded-xl px-4 py-2.5 flex items-center">
+          <span className="text-[#075945] dark:text-[#61d9b9] font-bold text-sm font-mono tracking-widest">
             {referralCode}
           </span>
         </div>
         <button
           onClick={handleCopy}
-          className="p-2.5 rounded-xl bg-white border border-[#075945]/20 hover:bg-[#075945]/10 text-[#075945] transition-colors"
+          className="p-2.5 rounded-xl bg-card border border-border hover:bg-muted text-[#075945] dark:text-[#61d9b9] transition-colors"
           title="Copy referral code"
         >
-          {copied ? <Check size={16} className="text-[#075945]" /> : <Copy size={16} />}
+          {copied ? <Check size={16} className="text-[#075945] dark:text-[#61d9b9]" /> : <Copy size={16} />}
         </button>
       </div>
 
       {/* Stats row */}
       <div className="flex gap-3 mb-5">
-        <div className="flex-1 bg-[#075945]/5 border border-[#075945]/10 rounded-xl p-3.5">
-          <p className="text-[#6b7280] text-[10px] uppercase tracking-wider font-bold mb-1.5">Total Referrals</p>
-          <p className="text-[#171a18] font-black text-2xl leading-none">{referralsCount}</p>
-          <p className="text-[#075945] text-xs mt-1 font-semibold">+0 this week</p>
+        <div className="flex-1 bg-[#f7f8f2] dark:bg-[#06100e] border border-border rounded-xl p-3.5">
+          <p className="text-muted-foreground text-[10px] uppercase tracking-wider font-bold mb-1.5">Total Referrals</p>
+          <p className="text-foreground font-black text-2xl leading-none">{referralsCount}</p>
+          <p className="text-[#075945] dark:text-[#61d9b9] text-xs mt-1 font-semibold">+0 this week</p>
         </div>
-        <div className="flex-1 bg-[#075945]/5 border border-[#075945]/10 rounded-xl p-3.5 relative overflow-hidden">
-          <p className="text-[#6b7280] text-[10px] uppercase tracking-wider font-bold mb-1.5">XP Earned</p>
-          <p className="text-[#171a18] font-black text-2xl leading-none">{xp.toLocaleString()}</p>
-          <p className="text-[#6b7280] text-xs mt-1">from referrals</p>
+        <div className="flex-1 bg-[#f7f8f2] dark:bg-[#06100e] border border-border rounded-xl p-3.5 relative overflow-hidden">
+          <p className="text-muted-foreground text-[10px] uppercase tracking-wider font-bold mb-1.5">XP Earned</p>
+          <p className="text-foreground font-black text-2xl leading-none">{xp.toLocaleString()}</p>
+          <p className="text-muted-foreground text-xs mt-1">from referrals</p>
           {/* Coin stack placeholder */}
           <div className="absolute right-2 bottom-1 opacity-20 pointer-events-none">
-            <svg viewBox="0 0 40 40" className="w-10 h-10 text-[#075945]">
+            <svg viewBox="0 0 40 40" className="w-10 h-10 text-[#075945] dark:text-[#61d9b9]">
               <ellipse cx="20" cy="32" rx="14" ry="5" fill="currentColor" opacity="0.4" />
               <ellipse cx="20" cy="28" rx="14" ry="5" fill="currentColor" opacity="0.6" />
               <ellipse cx="20" cy="24" rx="14" ry="5" fill="currentColor" opacity="0.8" />
@@ -81,7 +81,7 @@ export function ReferralCard({ referralsCount, xp, referralCode }: ReferralCardP
       {/* Share CTA */}
       <button 
         onClick={handleShare}
-        className="w-full mt-auto bg-[#075945] hover:bg-[#064e3b] text-white font-bold text-sm py-2.5 px-4 rounded-xl transition-all shadow-xs flex items-center justify-center gap-2 group"
+        className="w-full mt-auto bg-[#064a3a] hover:bg-[#043328] dark:bg-[#61d9b9] dark:hover:bg-[#48d6b2] text-white dark:text-[#06100e] font-bold text-sm py-2.5 px-4 rounded-xl transition-all shadow-xs flex items-center justify-center gap-2 group"
       >
         <span>{copied ? "Link Copied!" : "Share Referral Link"}</span>
         <Share2 size={15} className="group-hover:rotate-12 transition-transform" />

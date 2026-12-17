@@ -138,11 +138,11 @@ export async function getRecentNotifications(): Promise<AppNotification[]> {
         notifications.unshift({
           id: `quiz_streak_${latestQuiz.id}`,
           title: streak > 0
-            ? `🔥 Protect your ${streak}d streak! Day ${latestQuiz.dayIndex} challenge is live`
-            : `⚡ Daily Challenge: Day ${latestQuiz.dayIndex} (${latestQuiz.title}) is live`,
+            ? `Protect your ${streak}d streak: Day ${latestQuiz.dayIndex} challenge is live`
+            : `Daily Challenge: Day ${latestQuiz.dayIndex} (${latestQuiz.title}) is live`,
           type: 'QUIZ',
           link: `/quiz-league/daily/${latestQuiz.id}`,
-          createdAt: new Date(),
+          createdAt: latestQuiz.createdAt || activeWeek.startDate,
         });
       }
     }

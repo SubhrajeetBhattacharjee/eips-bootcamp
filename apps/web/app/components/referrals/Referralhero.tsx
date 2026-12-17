@@ -19,10 +19,6 @@ export default function ReferralHero() {
 
       {/* Right: Ethereum Crystal Network Visual */}
       <div className="relative w-64 h-36 hidden md:flex items-center justify-center overflow-hidden">
-        {/* Glow base */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-48 h-48 rounded-full bg-emerald-500/5 blur-2xl" />
-        </div>
 
         {/* SVG Network */}
         <svg

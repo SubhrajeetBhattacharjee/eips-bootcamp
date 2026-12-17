@@ -84,9 +84,8 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="mt-8 max-w-md text-[17px] lg:text-[19px] font-medium leading-[1.4] text-[#333]">
-              Bringing Ethereum learning,
-              <br className="hidden sm:block" /> events &amp; communities to students.
+            <p className="mt-8 max-w-xl text-[17px] lg:text-[19px] font-medium leading-[1.4] text-[#333]">
+              Bringing Ethereum learning, events &amp; communities to students.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -116,7 +115,7 @@ export function HeroSection() {
                   />
                 ))}
               </div>
-              <p className="text-[13px] leading-[1.3] text-[#555] font-medium max-w-[150px]">
+              <p className="text-[13px] leading-[1.3] text-[#555] font-medium max-w-[210px]">
                 <span className="font-extrabold text-[#111] text-[15px]">200+</span> Students reached across campuses
               </p>
 
@@ -232,7 +231,7 @@ export function HeroSection() {
                     height={48}
                     className="h-10 w-10 shrink-0 object-contain mix-blend-multiply opacity-90 hover:opacity-100 transition-all"
                   />
-                  <p className="text-[12px] font-semibold leading-tight text-[#333] max-w-[140px]">
+                  <p className="text-[12px] font-semibold leading-tight text-[#333] max-w-[190px]">
                     {campus.name.split(' ').slice(0, 2).join(' ')}
                     <br/>
                     <span className="font-normal text-[#666]">{campus.name.split(' ').slice(2).join(' ')}</span>

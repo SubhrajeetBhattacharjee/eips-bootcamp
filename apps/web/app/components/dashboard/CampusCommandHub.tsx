@@ -2,30 +2,32 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Shield, Sparkles, Flame, Zap, ArrowRight, Share2, BookOpen, Layers, RefreshCw } from 'lucide-react';
+import { Shield, Flame, Zap, ArrowRight, Share2, BookOpen, Layers, RefreshCw } from 'lucide-react';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import { toast } from 'sonner';
 import type { StreakDay } from '@/app/lib/dashboard';
 
 const quirkyQuotes = [
-  (name: string) => `Welcome back, ${name}! My heart says decentralization, but my terminal says 'Out of Gas'. Let's debug this smart contract together! ⛽💻`,
-  (name: string) => `psst ${name}... Once we deploy this contract to the blockchain, it's immutable forever. No pressure, no panic. Ready to build? 🔒✨`,
-  (name: string) => `${name}! I just spent an hour explaining Zero-Knowledge proofs to my roommate. They still have zero knowledge. Let's code! 🧠🔮`,
-  (name: string) => `Welcome back, ${name}! EVM opcode: 0xFD (REVERT). My developer spirit: 100% unstoppable. Let's conquer the execution layer! ⚡🛠️`,
-  (name: string) => `Hey ${name}! I told the mempool your transaction is VIP. Ready to inspect EIP blob space and roll up some L2s? 📦🚀`,
-  (name: string) => `${name}! Proof of Work? Exhausting. Proof of Stake? Sustainable. Proof that we are shipping epic smart contracts today? Guaranteed. 🦄🔥`,
-  (name: string) => `Welcome back, ${name}! If a transaction occurs and isn't included in the state trie, did it even happen? Let's verify on-chain! 🌲⛓️`,
-  (name: string) => `${name}! Just audited our bytecode line by line. Reentrancy guard: armed. Overflow checks: solid. Let's start learning! 🛡️💎`,
-  (name: string) => `Welcome back, ${name}! 12 seconds per Ethereum block, but our learning velocity is breaking the speed of light. Let's build! ⏱️⚡`,
-  (name: string) => `Hey ${name}! Account Abstraction means no seed-phrase anxiety ever again. Let's dive into ERC-4337 and write some magic! 🔑🪄`,
-  (name: string) => `Welcome back, ${name}! Hard forks may split blockchains, but nothing can break our study streak. Let's crack the next module! 🍴🚀`,
-  (name: string) => `${name}! State trie is clean, RPC nodes are synced, and the EVM is ready. Let's make decentralized history! ☕🌐`,
+  (name: string) => `Welcome back, ${name}! My heart says decentralization, but my terminal says 'Out of Gas'. Let's debug this contract together.`,
+  (name: string) => `Psst ${name}: once we deploy a smart contract to Ethereum, it's immutable forever. Take your time and build carefully.`,
+  (name: string) => `${name}! I spent an hour explaining Zero-Knowledge proofs to my roommate. They still have zero knowledge. Ready for today's lesson?`,
+  (name: string) => `Welcome back, ${name}! EVM opcode: 0xFD (REVERT). Let's explore the execution layer step by step today.`,
+  (name: string) => `Hey ${name}! Ready to examine EIP-4844 blob space and see how Layer 2 rollups verify their batches?`,
+  (name: string) => `${name}! Proof of Work is history, Proof of Stake is live. Let's sharpen our Ethereum fundamentals today.`,
+  (name: string) => `Welcome back, ${name}! If a transaction executes and updates the state trie, let's trace exactly how clients verify it.`,
+  (name: string) => `${name}! Reentrancy guards armed, overflow checks understood. Let's review secure contract patterns today.`,
+  (name: string) => `Welcome back, ${name}! Ethereum produces a slot every 12 seconds. Keep your daily learning pace just as steady.`,
+  (name: string) => `Hey ${name}! Account Abstraction (ERC-4337) makes programmable smart accounts possible without seed-phrase anxiety.`,
+  (name: string) => `Welcome back, ${name}! Network upgrades shape the protocol, and consistent study builds mastery. Ready for your next module?`,
+  (name: string) => `${name}! State trie synced and quizzes ready. Pick up right where you left off.`,
 ];
 
 interface CampusCommandHubProps {
   user: {
     username: string;
     role: string;
+    walletAddress?: string | null;
+    authProviders?: string[];
   };
   xp: number;
   referralsCount: number;
@@ -54,6 +56,13 @@ export function CampusCommandHub({
   const [quoteIndex, setQuoteIndex] = useState(0);
   const [isHyped, setIsHyped] = useState(false);
 
+  const authProviders = user.authProviders || [];
+  const isWalletLogin = authProviders.includes('wallet');
+  const isGoogleLogin = authProviders.includes('google') && !isWalletLogin;
+  const shortWallet = user.walletAddress
+    ? `${user.walletAddress.slice(0, 6)}...${user.walletAddress.slice(-4)}`
+    : null;
+
   // Dynamic Level Calculation matching core XP engine
   const levelInfo = React.useMemo(() => {
     if (xp >= 5000) return { level: 6, title: 'Protocol Architect' };
@@ -65,11 +74,11 @@ export function CampusCommandHub({
   }, [xp]);
 
   const streakBoostInfo = React.useMemo(() => {
-    if (streak >= 30) return { text: '3.0x Legendary Boost Active · Milestone 30 Days Achieved! 🚀', hasBoost: true };
+    if (streak >= 30) return { text: '3.0x Legendary Boost Active · Milestone 30 Days Achieved!', hasBoost: true };
     if (streak >= 14) return { text: '2.0x Boost Active · Next Milestone at 30 Days (+1,000 XP)', hasBoost: true };
     if (streak >= 7) return { text: '1.5x Boost Active · Next Milestone at 14 Days (+500 XP)', hasBoost: true };
     if (streak >= 3) return { text: '1.2x Boost Active · Next Milestone at 7 Days (+250 XP)', hasBoost: true };
-    return { text: 'Complete daily quests and labs to unlock streak multipliers! 🔥', hasBoost: false };
+    return { text: 'Complete daily quizzes and study modules to unlock streak multipliers!', hasBoost: false };
   }, [streak]);
 
   useEffect(() => {
@@ -100,10 +109,6 @@ export function CampusCommandHub({
           SECTION 1: HERO MASTHEAD (Clean, open, seamless, no outer box)
           ========================================================================= */}
       <section className="relative w-full pt-2 pb-4">
-        
-        {/* Soft Ambient Green Glow behind Hero (no box boundaries) */}
-        <div className="pointer-events-none absolute -top-16 left-1/4 w-[500px] h-64 rounded-full bg-primary/8 dark:bg-emerald-500/10 blur-[140px]" />
-        
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           {/* Left: Clean Heading, Subtitle & Primary Actions */}
@@ -111,38 +116,40 @@ export function CampusCommandHub({
             
             {/* Subtle Label */}
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary dark:bg-emerald-400" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary dark:text-emerald-400">
-                Ethereum Protocol Track // Campus Builder
+              <span className="w-2 h-2 rounded-full bg-[#075945] dark:bg-[#61d9b9]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#075945] dark:text-[#61d9b9]">
+                Ethereum Protocol Track · Campus Builder
               </span>
             </div>
 
             {/* Clean, Bold Headline */}
-            <h1 className="text-foreground font-black text-4xl sm:text-5xl lg:text-5xl tracking-tight leading-[1.08] mb-3">
+            <h1 className="text-foreground font-black text-4xl sm:text-5xl lg:text-5xl tracking-tight leading-[1.05] mb-3">
               <span className="block text-muted-foreground font-medium text-2xl sm:text-3xl mb-1">
                 Welcome back,
               </span>
-              <span>{user.username}</span>
+              <span className="text-[#075945] dark:text-[#61d9b9]">
+                {user.username}
+              </span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-muted-foreground text-sm sm:text-base mb-5 max-w-lg leading-relaxed">
-              Hands-on EIP protocol tracks, smart contracts, and real campus mentorship.
+            <p className="text-muted-foreground text-sm sm:text-base mb-5 max-w-2xl leading-relaxed font-medium">
+              Structured EIP modules, daily quizzes, mini-games, and campus workshops.
             </p>
 
             {/* Network & Community Status Pill */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-accent/70 dark:bg-accent/40 border border-border/70 text-xs font-medium text-foreground mb-6">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-bold text-primary dark:text-emerald-400">Network Active</span>
-              <span className="text-muted-foreground/30">·</span>
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-card border-2 border-[#dcdad3] dark:border-white/15 text-xs font-medium text-foreground mb-6 shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-[#0e7955] dark:bg-[#61d9b9] animate-pulse" />
+              <span className="font-bold text-[#075945] dark:text-[#61d9b9]">Campus Active</span>
+              <span className="text-muted-foreground/40">·</span>
               <span className="text-muted-foreground">Joined by 1,200+ student developers</span>
             </div>
 
-            {/* Actions: Same line, no wrap */}
-            <div className="flex items-center gap-2.5 sm:gap-3 flex-nowrap overflow-x-auto scrollbar-hide py-1 max-w-full">
+            {/* Actions: Clean wrapping layout so nothing overflows or clips horizontally */}
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 py-1 max-w-full">
               <Link
                 href="/dashboard/my-modules"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs sm:text-sm transition-all shadow-xs hover:shadow-primary/25 cursor-pointer group shrink-0 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#064a3a] hover:bg-[#043328] dark:bg-[#61d9b9] dark:hover:bg-[#48d6b2] text-white dark:text-[#06100e] font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer group shrink-0 whitespace-nowrap"
               >
                 <BookOpen size={15} />
                 <span>Resume Course</span>
@@ -151,15 +158,26 @@ export function CampusCommandHub({
 
               <Link
                 href="/dashboard/marketplace"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-card hover:bg-accent border border-border text-foreground text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer shrink-0 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-card hover:bg-muted border-2 border-[#dcdad3] dark:border-white/20 text-foreground text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <Layers size={15} className="text-primary dark:text-emerald-400" />
+                <Layers size={15} className="text-[#075945] dark:text-[#61d9b9]" />
                 <span>Explore Modules</span>
               </Link>
 
-              <div className="shrink-0 whitespace-nowrap inline-flex items-center">
-                <ConnectButton />
-              </div>
+              {isGoogleLogin ? (
+                <div className="shrink-0 whitespace-nowrap inline-flex items-center">
+                  <ConnectButton />
+                </div>
+              ) : isWalletLogin && shortWallet ? (
+                <Link
+                  href="/dashboard/wallet"
+                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#f7f8f2] dark:bg-[#0a1a16] border-2 border-[#075945]/30 dark:border-[#61d9b9]/30 text-xs font-mono font-bold text-[#075945] dark:text-[#61d9b9] whitespace-nowrap shrink-0"
+                  title="Signed in with Ethereum wallet"
+                >
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span>Wallet: {shortWallet}</span>
+                </Link>
+              ) : null}
             </div>
 
           </div>
@@ -167,15 +185,15 @@ export function CampusCommandHub({
           {/* Right: Big Quirky Dialogue Box on the LEFT + 3D Student Builder on the RIGHT */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-5 lg:gap-6 w-full relative">
             
-            {/* The Big Quirky Dialogue Bubble (covers the empty left side!) */}
+            {/* The Big Quirky Dialogue Bubble */}
             <div 
               onClick={handleNextQuote}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleNextQuote(); }}
-              title="Click to roll another quirky thought! 🎲"
-              className={`animate-float-slow relative w-full sm:w-[320px] lg:w-[360px] xl:w-[400px] p-5 sm:p-6 rounded-3xl bg-card/95 dark:bg-[#0d221b]/95 backdrop-blur-md border border-border/80 dark:border-emerald-500/30 shadow-[0_16px_40px_rgba(7,89,69,0.12)] dark:shadow-[0_16px_44px_rgba(16,185,129,0.2)] cursor-pointer transition-all duration-300 select-none group ${
-                isHyped ? 'scale-105 -rotate-1 ring-2 ring-primary/40' : 'hover:scale-[1.02]'
+              title="Click to roll another thought! 🎲"
+              className={`animate-float-slow relative w-full sm:w-[320px] lg:w-[360px] xl:w-[400px] p-5 sm:p-6 rounded-2xl bg-card border-2 border-[#111] dark:border-white/25 shadow-[5px_5px_0px_#0e7955] dark:shadow-[5px_5px_0px_#f8bd36] cursor-pointer transition-all duration-300 select-none group ${
+                isHyped ? 'scale-105 -rotate-1' : 'hover:-translate-y-0.5'
               }`}
             >
               {/* Quirky Quote with animated text transition */}
@@ -187,21 +205,21 @@ export function CampusCommandHub({
               </p>
 
               {/* Bottom interactive action bar */}
-              <div className="flex items-center justify-between pt-3 mt-3 border-t border-border/50 text-[11px] font-mono text-muted-foreground">
-                <span className="flex items-center gap-1.5 text-primary dark:text-emerald-400 font-bold">
-                  <span>⛓️ on-chain thoughts</span>
+              <div className="flex items-center justify-between pt-3 mt-3 border-t border-border text-[11px] font-mono text-muted-foreground whitespace-nowrap">
+                <span className="flex items-center gap-1.5 text-[#075945] dark:text-[#61d9b9] font-bold">
+                  <span>⛓️ builder notes</span>
                 </span>
-                <span className="flex items-center gap-1 group-hover:text-primary transition-colors">
+                <span className="flex items-center gap-1 group-hover:text-[#075945] dark:group-hover:text-[#61d9b9] transition-colors">
                   <span>tap to roll</span>
-                  <RefreshCw size={11} className={isHyped ? 'animate-spin text-primary' : 'group-hover:rotate-45 transition-transform'} />
+                  <RefreshCw size={11} className={isHyped ? 'animate-spin text-[#075945]' : 'group-hover:rotate-45 transition-transform'} />
                 </span>
               </div>
 
-              {/* Speech Bubble Tail on the RIGHT (desktop), pointing right at the student character */}
-              <div className="hidden sm:block absolute top-1/2 -right-2.5 -translate-y-1/2 w-5 h-5 bg-card/95 dark:bg-[#0d221b]/95 border-t border-r border-border/80 dark:border-emerald-500/30 rotate-45 transform" />
+              {/* Speech Bubble Tail on the RIGHT (desktop) */}
+              <div className="hidden sm:block absolute top-1/2 -right-2.5 -translate-y-1/2 w-4 h-4 bg-card border-t-2 border-r-2 border-[#111] dark:border-white/25 rotate-45 transform" />
 
-              {/* Speech Bubble Tail on BOTTOM (mobile), pointing down at the student character */}
-              <div className="sm:hidden absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-5 h-5 bg-card/95 dark:bg-[#0d221b]/95 border-b border-r border-border/80 dark:border-emerald-500/30 rotate-45 transform" />
+              {/* Speech Bubble Tail on BOTTOM (mobile) */}
+              <div className="sm:hidden absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-4 h-4 bg-card border-b-2 border-r-2 border-[#111] dark:border-white/25 rotate-45 transform" />
             </div>
 
             {/* Student 3D Builder Illustration */}
@@ -210,22 +228,22 @@ export function CampusCommandHub({
               className="relative w-60 sm:w-68 lg:w-72 xl:w-76 shrink-0 aspect-square flex items-center justify-center cursor-pointer select-none"
               title="Click to hear what they are thinking!"
             >
-              {/* Soft ambient emerald glow behind the character */}
-              <div className={`absolute inset-4 rounded-full bg-gradient-to-tr from-primary/20 via-[#61d9b9]/20 to-amber-500/15 blur-3xl transition-all duration-500 ${isHyped ? 'opacity-100 scale-110' : 'opacity-80'}`} />
+              {/* Crisp tinted ring instead of blurry cyber-glow */}
+              <div className="absolute inset-6 rounded-full bg-[#f7f8f2] dark:bg-[#0a1a16] border-2 border-dashed border-[#075945]/20 dark:border-[#61d9b9]/20" />
 
               {/* Student Illustration */}
               <img
                 src="/student-builder-transparent.webp"
                 alt="Student Builder"
-                className={`relative z-10 w-full h-full object-contain drop-shadow-[0_16px_36px_rgba(7,89,69,0.22)] dark:drop-shadow-[0_16px_40px_rgba(16,185,129,0.3)] transition-transform duration-300 ${
+                className={`relative z-10 w-full h-full object-contain transition-transform duration-300 ${
                   isHyped ? 'scale-105 rotate-1' : 'hover:scale-[1.02]'
                 }`}
               />
 
               {/* Minimal floating tech badge */}
-              <div className="absolute bottom-1 left-2 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-card/90 dark:bg-card/85 backdrop-blur-md border border-border text-[11px] font-mono font-bold text-primary dark:text-emerald-400 shadow-xs">
-                <Sparkles size={12} className="text-amber-500" />
-                <span>EIP-4844 // Blobs ⚡</span>
+              <div className="absolute bottom-1 left-2 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffd359] border border-[#111]/20 text-[11px] font-mono font-bold text-[#111] shadow-sm">
+                <Layers size={12} className="text-[#075945]" />
+                <span>EIP-4844 · Blobs</span>
               </div>
             </div>
 
@@ -345,7 +363,7 @@ export function CampusCommandHub({
 
             {/* Metric 4: CAP Status */}
             <div className="sm:pl-4">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-0.5">Fellowship</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-0.5">CAP Status</p>
               <p className="text-2xl sm:text-3xl font-black text-primary dark:text-emerald-400 tracking-tight">{capStatus}</p>
               <p className="text-xs font-semibold text-muted-foreground mt-0.5">{user.role}</p>
             </div>

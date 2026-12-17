@@ -54,6 +54,39 @@ interface LeaderboardData {
   currentUser?: LeaderboardParticipant | null;
 }
 
+function BuilderAvatar({
+  name,
+  avatarUrl,
+  sizeClass = 'w-9 h-9',
+  textClass = 'text-xs',
+}: {
+  name: string;
+  avatarUrl?: string | null;
+  sizeClass?: string;
+  textClass?: string;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const initial = name ? name.charAt(0).toUpperCase() : 'B';
+
+  return (
+    <div
+      className={`${sizeClass} rounded-full bg-primary/10 border border-border flex items-center justify-center font-bold ${textClass} text-primary dark:text-emerald-400 shrink-0 overflow-hidden`}
+    >
+      {avatarUrl && !imgFailed ? (
+        <img
+          src={avatarUrl}
+          alt={name}
+          referrerPolicy="no-referrer"
+          onError={() => setImgFailed(true)}
+          className="w-full h-full object-cover rounded-full"
+        />
+      ) : (
+        initial
+      )}
+    </div>
+  );
+}
+
 const medalEmoji: Record<number, string> = {
   1: '🥇',
   2: '🥈',
@@ -74,18 +107,13 @@ export default function QuizLeagueLeaderboardPage() {
     if (search) params.set('search', search);
     params.set('page', pageNum.toString());
 
-    fetch(`/api/quiz-league/leaderboard?${params.toString()}`)
+    fetch(`/api/quiz-league/leaderboard?${params.toString()}`, { cache: 'no-store' })
       .then((res) => res.json())
       .then((json) => {
         if (!json.error) {
           setData(json);
           if (!selectedWeek && json.week) {
             setSelectedWeek(json.week.weekNumber);
-          }
-          if (!weekNumber && !search && pageNum === 1) {
-            try {
-              sessionStorage.setItem('ethshala_quiz_leaderboard', JSON.stringify(json));
-            } catch {}
           }
         }
       })
@@ -94,15 +122,8 @@ export default function QuizLeagueLeaderboardPage() {
   };
 
   useEffect(() => {
-    // Instant cache-first load
     try {
-      const cached = sessionStorage.getItem('ethshala_quiz_leaderboard');
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        setData(parsed);
-        if (parsed.week) setSelectedWeek(parsed.week.weekNumber);
-        setLoading(false);
-      }
+      sessionStorage.removeItem('ethshala_quiz_leaderboard');
     } catch {}
 
     fetchLeaderboard();
@@ -155,7 +176,7 @@ export default function QuizLeagueLeaderboardPage() {
           <div className="flex items-center gap-2 mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-primary dark:bg-emerald-400" />
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary dark:text-emerald-400">
-              Campus Chapter Standings // Weekly Tournament
+              Campus Chapter Standings · Weekly Tournament
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-foreground tracking-tight flex items-center gap-2.5">
@@ -163,25 +184,34 @@ export default function QuizLeagueLeaderboardPage() {
             <span>Championship Leaderboard</span>
           </h1>
           <p className="text-muted-foreground text-sm mt-1 max-w-xl">
-            Real-time verified standings based on daily challenge scores, accuracy, and active streaks.
+            Live weekly standings based on your daily quiz scores, accuracy, and streaks.
           </p>
         </div>
 
-        {/* Week Selector Dropdown */}
-        <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-muted-foreground" />
-          <select
-            value={selectedWeek || ''}
-            onChange={(e) => handleWeekChange(Number(e.target.value))}
-            className="bg-card border border-border text-foreground rounded-xl px-3.5 py-2 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500/40 cursor-pointer shadow-xs"
-          >
-            {(data?.availableWeeks || []).map((w) => (
-              <option key={w.id} value={w.weekNumber}>
-                Week {w.weekNumber}: {w.title} {w.status === 'ACTIVE' ? '(Live)' : '(Finalized)'}
-              </option>
-            ))}
-          </select>
-        </div>
+        {/* Week Selector / Active Season Badge */}
+        {(data?.availableWeeks?.length || 0) > 1 ? (
+          <div className="flex items-center gap-2 shrink-0">
+            <Calendar className="w-4 h-4 text-muted-foreground" />
+            <select
+              value={selectedWeek || ''}
+              onChange={(e) => handleWeekChange(Number(e.target.value))}
+              className="bg-card border border-border text-foreground rounded-xl px-3.5 py-2 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500/40 cursor-pointer shadow-xs"
+            >
+              {(data?.availableWeeks || []).map((w) => (
+                <option key={w.id} value={w.weekNumber}>
+                  Week {w.weekNumber}: {w.title} {w.status === 'ACTIVE' ? '(Live)' : '(Finalized)'}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : week ? (
+          <div className="inline-flex items-center gap-2 bg-card border border-border text-foreground rounded-xl px-3.5 py-2 text-xs font-mono font-bold shadow-xs shrink-0 whitespace-nowrap">
+            <Calendar className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span>
+              Week {week.weekNumber}: {week.title} {week.status === 'ACTIVE' ? '(Live)' : '(Finalized)'}
+            </span>
+          </div>
+        ) : null}
       </div>
 
       {/* 2. Podium (Top 3) — Clean & Open, NO nested boxes */}
@@ -192,7 +222,7 @@ export default function QuizLeagueLeaderboardPage() {
           </div>
           <h3 className="text-base font-bold text-foreground">Be the First on the Podium</h3>
           <p className="text-xs text-muted-foreground max-w-md mx-auto">
-            No submissions recorded yet for Week {week?.weekNumber || 1}. Step into the arena and claim Rank #1!
+            No submissions yet for Week {week?.weekNumber || 1}. Jump into today&apos;s quiz and claim the #1 spot!
           </p>
           <div className="pt-2">
             <Link
@@ -210,10 +240,11 @@ export default function QuizLeagueLeaderboardPage() {
           {second ? (
             <div className="flex flex-col items-center text-center p-6 rounded-2xl border border-border/70 bg-card/70 order-2 md:order-1">
               <div className="relative -mt-10 mb-2 flex flex-col items-center">
-                <TrophyRenderer type="RUNNER_UP" size={110} glow={true} />
+                <TrophyRenderer type="RUNNER_UP" size={110} glow={false} />
               </div>
+              <BuilderAvatar name={second.name} avatarUrl={second.avatarUrl} sizeClass="w-11 h-11 mb-2 border-2 border-slate-300 dark:border-slate-600" textClass="text-sm" />
               <span className="text-[11px] font-mono font-bold text-muted-foreground uppercase tracking-wider">
-                Rank #2 // Runner Up
+                Rank #2 · Runner Up
               </span>
               <h4 className="text-base font-bold text-foreground mt-1 truncate max-w-full px-2">{second.name}</h4>
               <div className="text-2xl font-black text-foreground font-mono mt-1">
@@ -239,11 +270,12 @@ export default function QuizLeagueLeaderboardPage() {
                   animate={{ y: [0, -6, 0] }}
                   transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
                 >
-                  <TrophyRenderer type="CHAMPION" size={160} glow={true} />
+                  <TrophyRenderer type="CHAMPION" size={160} glow={false} />
                 </motion.div>
               </div>
+              <BuilderAvatar name={first.name} avatarUrl={first.avatarUrl} sizeClass="w-14 h-14 mb-2 border-2 border-amber-400" textClass="text-base" />
               <span className="text-[11px] font-mono font-black text-amber-600 dark:text-amber-400 uppercase tracking-wider flex items-center gap-1">
-                <Sparkles size={12} /> Rank #1 // Weekly Champion
+                <Trophy size={12} /> Rank #1 · Weekly Champion
               </span>
               <h4 className="text-lg font-black text-foreground mt-1 truncate max-w-full px-2">{first.name}</h4>
               <div className="text-3xl font-black text-amber-600 dark:text-amber-400 font-mono mt-1">
@@ -263,10 +295,11 @@ export default function QuizLeagueLeaderboardPage() {
           {third ? (
             <div className="flex flex-col items-center text-center p-6 rounded-2xl border border-border/70 bg-card/70 order-3">
               <div className="relative -mt-10 mb-2 flex flex-col items-center">
-                <TrophyRenderer type="THIRD_PLACE" size={100} glow={true} />
+                <TrophyRenderer type="THIRD_PLACE" size={100} glow={false} />
               </div>
+              <BuilderAvatar name={third.name} avatarUrl={third.avatarUrl} sizeClass="w-11 h-11 mb-2 border-2 border-amber-700/40" textClass="text-sm" />
               <span className="text-[11px] font-mono font-bold text-amber-700 dark:text-amber-500 uppercase tracking-wider">
-                Rank #3 // Podium
+                Rank #3 · Podium
               </span>
               <h4 className="text-base font-bold text-foreground mt-1 truncate max-w-full px-2">{third.name}</h4>
               <div className="text-2xl font-black text-foreground font-mono mt-1">
@@ -313,6 +346,7 @@ export default function QuizLeagueLeaderboardPage() {
         {currentUser && (
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
+              <BuilderAvatar name={currentUser.name} avatarUrl={currentUser.avatarUrl} sizeClass="w-7 h-7" />
               <span className="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-mono font-bold text-xs">
                 YOUR RANK #{currentUser.rank}
               </span>
@@ -352,7 +386,6 @@ export default function QuizLeagueLeaderboardPage() {
                 ) : (
                   rankings.map((p) => {
                     const isTopThree = p.rank <= 3;
-                    const cleanInitial = p.name ? p.name.charAt(0).toUpperCase() : 'B';
 
                     return (
                       <tr
@@ -379,17 +412,7 @@ export default function QuizLeagueLeaderboardPage() {
                         {/* Builder */}
                         <td className="px-5 py-4 align-middle">
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-full bg-primary/10 border border-border flex items-center justify-center font-bold text-xs text-primary dark:text-emerald-400 shrink-0">
-                              {p.avatarUrl ? (
-                                <img
-                                  src={p.avatarUrl}
-                                  alt={p.name}
-                                  className="w-full h-full object-cover rounded-full"
-                                />
-                              ) : (
-                                cleanInitial
-                              )}
-                            </div>
+                            <BuilderAvatar name={p.name} avatarUrl={p.avatarUrl} />
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
                                 <span className="font-bold text-foreground text-sm truncate">

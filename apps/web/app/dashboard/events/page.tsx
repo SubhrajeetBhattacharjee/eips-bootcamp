@@ -56,7 +56,7 @@ export default function EventsPage() {
   if (isPending || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
-        <LoadingScreen text="LOADING WORKSHOPS..." />
+        <LoadingScreen text="Loading upcoming workshops..." />
       </div>
     );
   }

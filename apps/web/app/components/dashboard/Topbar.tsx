@@ -24,48 +24,89 @@ export function Topbar({ onMobileMenuOpen }: TopbarProps) {
   const [coins, setCoins] = useState<number>(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [modules, setModules] = useState<any[]>([]);
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [showNotifications, setShowNotifications] = useState(false);
   const [clearedAt, setClearedAt] = useState<number>(0);
+  const [dismissedIds, setDismissedIds] = useState<string[]>([]);
+
+  const userId = user?.id;
 
   useEffect(() => {
-    // Load last cleared time
-    const saved = localStorage.getItem('notificationsClearedAt');
-    if (saved) setClearedAt(parseInt(saved, 10));
+    const storageKey = userId ? `notificationsClearedAt_${userId}` : 'notificationsClearedAt';
+    const dismissedKey = userId ? `dismissedNotifications_${userId}` : 'dismissedNotifications';
 
-    if (user) {
+    try {
+      const saved = localStorage.getItem(storageKey) || localStorage.getItem('notificationsClearedAt');
+      if (saved) setClearedAt(parseInt(saved, 10) || 0);
+
+      const savedDismissed = localStorage.getItem(dismissedKey);
+      if (savedDismissed) {
+        const parsed = JSON.parse(savedDismissed);
+        if (Array.isArray(parsed)) setDismissedIds(parsed.map(String));
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    if (userId) {
       // Initial fetch
       getUserTotalXp().then(setXp);
       getUserCoinBalance().then(setCoins);
       getRecentNotifications().then(setNotifications);
-      
-      // Fetch modules for search
-      fetch(`/api/bootcamp/modules?userId=${user.id}`)
-        .then(res => res.json())
-        .then(setModules)
-        .catch(console.error);
-      
-      // Poll XP & Coins every 15 seconds for real-time updates
-      const intervalId = setInterval(() => {
+
+      // Refresh XP & Coins only while tab is visible (60s interval + focus refresh)
+      const refreshBalances = () => {
+        if (typeof document !== 'undefined' && document.hidden) return;
         getUserTotalXp().then(setXp);
         getUserCoinBalance().then(setCoins);
-      }, 15000);
-      
-      return () => clearInterval(intervalId);
-    }
-  }, [user]);
+      };
 
-  const activeNotifications = notifications.filter(n => new Date(n.createdAt).getTime() > clearedAt);
+      const intervalId = setInterval(refreshBalances, 60000);
+      window.addEventListener('focus', refreshBalances);
+
+      return () => {
+        clearInterval(intervalId);
+        window.removeEventListener('focus', refreshBalances);
+      };
+    }
+  }, [userId]);
+
+  useEffect(() => {
+    if (!userId || (!isSearchFocused && !isMobileSearchOpen) || modules.length > 0) return;
+    fetch(`/api/bootcamp/modules?userId=${userId}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) setModules(data);
+      })
+      .catch(console.error);
+  }, [userId, isSearchFocused, isMobileSearchOpen, modules.length]);
+
+  const activeNotifications = notifications.filter(
+    (n) => !dismissedIds.includes(n.id) && new Date(n.createdAt).getTime() > clearedAt
+  );
 
   const handleClearNotifications = () => {
     const maxTime = notifications.reduce((max, n) => {
       const t = new Date(n.createdAt).getTime();
       return t > max ? t : max;
     }, Date.now());
-    
+
+    const nextDismissed = Array.from(new Set([...dismissedIds, ...notifications.map((n) => n.id)]));
+
     setClearedAt(maxTime);
-    localStorage.setItem('notificationsClearedAt', maxTime.toString());
+    setDismissedIds(nextDismissed);
+
+    try {
+      const storageKey = userId ? `notificationsClearedAt_${userId}` : 'notificationsClearedAt';
+      const dismissedKey = userId ? `dismissedNotifications_${userId}` : 'dismissedNotifications';
+      localStorage.setItem(storageKey, maxTime.toString());
+      localStorage.setItem('notificationsClearedAt', maxTime.toString());
+      localStorage.setItem(dismissedKey, JSON.stringify(nextDismissed));
+    } catch {
+      // Ignore storage errors
+    }
   };
 
   const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -82,7 +123,6 @@ export function Topbar({ onMobileMenuOpen }: TopbarProps) {
       ).slice(0, 5)
     : [];
 
-  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
 
   // Detect outside clicks
@@ -110,7 +150,7 @@ export function Topbar({ onMobileMenuOpen }: TopbarProps) {
   const playerLevel = Math.floor(Math.sqrt((xp || 0) / 100)) + 1;
 
   return (
-    <header className="sticky top-0 z-30 h-[64px] bg-background/90 backdrop-blur-xl border-b border-border flex items-center px-4 lg:px-6 gap-4">
+    <header className="sticky top-0 z-30 h-[64px] bg-[#fcfbf7] dark:bg-[#0d1f1a] border-b-2 border-[#e5e7eb] dark:border-white/15 flex items-center px-4 lg:px-6 gap-4">
       {/* Mobile hamburger */}
       <button
         onClick={onMobileMenuOpen}
@@ -135,7 +175,7 @@ export function Topbar({ onMobileMenuOpen }: TopbarProps) {
             onFocus={() => setIsSearchFocused(true)}
             onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
             placeholder="Search courses, modules, topics... (Press Enter)"
-            className="w-full bg-card/90 border border-border rounded-xl pl-3 pr-6 p-2 lg:pl-9 lg:pr-16 lg:py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary dark:focus:border-emerald-400 focus:bg-card focus:shadow-xs transition-all duration-200"
+            className="w-full bg-card/90 border border-border rounded-xl pl-9 pr-8 py-2 lg:pr-16 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary dark:focus:border-emerald-400 focus:bg-card focus:shadow-xs transition-all duration-200"
           />
           <div className="hidden lg:flex absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-0.5 pointer-events-none">
             <kbd className="text-[10px] text-muted-foreground bg-muted border border-border rounded px-1.5 py-0.5 font-mono group-focus-within:border-primary/40 group-focus-within:text-primary transition-colors">↵</kbd>
@@ -144,7 +184,7 @@ export function Topbar({ onMobileMenuOpen }: TopbarProps) {
 
         {/* Search Dropdown */}
         {isSearchFocused && searchQuery.trim().length > 0 && (
-          <div className="absolute top-full left-0 right-0 mt-2 bg-card/95 backdrop-blur-xl border border-border rounded-xl shadow-xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2">
+          <div className="absolute top-full left-0 right-0 mt-2 bg-card border-2 border-[#d8d6ce] dark:border-white/20 rounded-xl shadow-[5px_5px_0px_#0e7955] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2">
             {searchResults.length > 0 ? (
               <div>
                 <div className="px-3 py-2 text-xs font-semibold text-primary dark:text-emerald-400 bg-muted flex items-center gap-2">
@@ -197,7 +237,7 @@ export function Topbar({ onMobileMenuOpen }: TopbarProps) {
 
           {/* Notifications Dropdown */}
           {showNotifications && (
-            <div className="absolute right-0 top-full mt-2 w-80 bg-card/95 backdrop-blur-xl border border-border rounded-xl shadow-xl z-50 flex flex-col overflow-hidden animate-in slide-in-from-top-2 duration-200">
+            <div className="absolute right-0 top-full mt-2 w-80 bg-card border-2 border-[#d8d6ce] dark:border-white/20 rounded-xl shadow-[5px_5px_0px_#0e7955] z-50 flex flex-col overflow-hidden animate-in slide-in-from-top-2 duration-200">
               <div className="px-4 py-3 border-b border-border bg-muted flex justify-between items-center">
                 <h3 className="text-sm font-semibold text-foreground">Notifications</h3>
                 {activeNotifications.length > 0 && (
@@ -255,7 +295,7 @@ export function Topbar({ onMobileMenuOpen }: TopbarProps) {
         </div>
 
         {/* Player Level Badge */}
-        <div className="hidden md:flex items-center gap-1.5 bg-muted/60 border border-border rounded-full px-2.5 py-1 shadow-xs" title={`Player Level ${playerLevel}`}>
+        <div className="hidden md:flex items-center gap-1.5 bg-muted/60 border border-border rounded-full px-2.5 py-1 shadow-xs whitespace-nowrap shrink-0" title={`Player Level ${playerLevel}`}>
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
           <span className="text-muted-foreground text-[10px] font-bold uppercase tracking-wider">LVL</span>
           <span className="text-foreground font-black text-xs">{playerLevel}</span>
@@ -264,23 +304,23 @@ export function Topbar({ onMobileMenuOpen }: TopbarProps) {
         {/* ETHShala Coin (ESHC) Pill */}
         <Link 
           href="/dashboard/wallet" 
-          className="flex items-center gap-1.5 bg-[#ffd359]/20 hover:bg-[#ffd359]/35 border border-[#ffd359]/50 rounded-full px-3 py-1 shadow-xs transition-all cursor-pointer group/coin"
+          className="flex items-center gap-1.5 bg-[#ffd359] hover:bg-[#f8bd36] border border-[#111]/20 rounded-full px-3 py-1 shadow-xs transition-all cursor-pointer group/coin whitespace-nowrap shrink-0"
           title="ETHShala Coin Balance (Click to view Wallet)"
         >
-          <span className="w-2 h-2 rounded-full bg-[#f8bd36] shadow-[0_0_6px_#f8bd36] group-hover/coin:scale-110 transition-transform" />
-          <span className="text-amber-800 dark:text-amber-300 text-[10px] font-black uppercase tracking-wider">ESHC</span>
-          <span className="text-foreground font-black text-sm">{coins.toLocaleString()}</span>
+          <span className="w-2 h-2 rounded-full bg-[#064a3a] group-hover/coin:scale-110 transition-transform" />
+          <span className="text-[#111] text-[10px] font-black uppercase tracking-wider">ESHC</span>
+          <span className="text-[#111] font-black text-sm">{coins.toLocaleString()}</span>
         </Link>
 
         {/* XP Badge */}
-        <div className="flex items-center gap-1.5 bg-primary/10 border border-primary/20 rounded-full px-3 py-1 shadow-xs">
+        <div className="flex items-center gap-1.5 bg-primary/10 border border-primary/20 rounded-full px-3 py-1 shadow-xs whitespace-nowrap shrink-0">
           <span className="text-primary dark:text-emerald-400 text-[10px] font-bold uppercase tracking-wider">XP</span>
           <span className="text-primary dark:text-emerald-400 font-bold text-sm">{xp.toLocaleString()}</span>
         </div>
 
         {/* User info + Profile button */}
-        <div className="flex items-center gap-2.5 relative group cursor-pointer ml-1">
-          <div className="hidden sm:flex flex-col items-end">
+        <div className="flex items-center gap-2.5 relative group cursor-pointer ml-1 shrink-0">
+          <div className="hidden sm:flex flex-col items-end whitespace-nowrap">
             <span className="text-foreground text-sm font-semibold leading-none">
               {userDisplayName}
             </span>
@@ -288,12 +328,12 @@ export function Topbar({ onMobileMenuOpen }: TopbarProps) {
           </div>
           <Link href="/dashboard/profile" className="w-9 h-9 rounded-full ring-2 ring-primary/30 overflow-hidden bg-primary/10 flex items-center justify-center hover:ring-primary transition-all">
             {user?.image ? (
-              <img src={user.image} alt="Avatar" className="w-full h-full object-cover" />
+              <img src={user.image} alt="Avatar" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
             ) : (
               <span className="text-primary dark:text-emerald-400 text-sm font-bold">{userDisplayName.charAt(0).toUpperCase()}</span>
             )}
           </Link>
-          <div className="absolute right-0 top-full mt-2 w-48 bg-card/95 backdrop-blur-xl border border-border rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 flex flex-col p-2">
+          <div className="absolute right-0 top-full mt-2 w-48 bg-card border-2 border-[#d8d6ce] dark:border-white/20 rounded-xl shadow-[5px_5px_0px_#0e7955] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 flex flex-col p-2">
             <Link href="/dashboard/profile" className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg transition-colors text-left">
               Profile
             </Link>

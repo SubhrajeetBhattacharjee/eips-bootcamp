@@ -131,32 +131,34 @@ export default function AdminPaymentsPage() {
   };
 
   // Filtered subscriptions
+  const subscriptionsList = data?.subscriptions;
   const filteredSubscriptions = useMemo(() => {
-    if (!data?.subscriptions) return [];
-    if (!searchQuery.trim()) return data.subscriptions;
+    if (!subscriptionsList) return [];
+    if (!searchQuery.trim()) return subscriptionsList;
     const q = searchQuery.toLowerCase();
-    return data.subscriptions.filter(
+    return subscriptionsList.filter(
       (s) =>
         s.user?.name?.toLowerCase().includes(q) ||
         s.user?.email?.toLowerCase().includes(q) ||
         s.module?.title?.toLowerCase().includes(q)
     );
-  }, [data?.subscriptions, searchQuery]);
+  }, [subscriptionsList, searchQuery]);
 
   // Filtered receipts
+  const receiptsList = data?.paymentReceipts;
   const filteredReceipts = useMemo(() => {
-    if (!data?.paymentReceipts) return [];
-    if (!searchQuery.trim()) return data.paymentReceipts;
+    if (!receiptsList) return [];
+    if (!searchQuery.trim()) return receiptsList;
     const q = searchQuery.toLowerCase();
-    return data.paymentReceipts.filter(
+    return receiptsList.filter(
       (r) =>
         r.identifier.toLowerCase().includes(q) ||
         JSON.stringify(r.data).toLowerCase().includes(q)
     );
-  }, [data?.paymentReceipts, searchQuery]);
+  }, [receiptsList, searchQuery]);
 
   if (isPending || loading) {
-    return <LoadingScreen text="VERIFYING ADMIN PRIVILEGES & RETRIEVING AUDITS..." />;
+    return <LoadingScreen text="Checking admin access and loading orders..." />;
   }
 
   if (!isAdmin) {
@@ -192,7 +194,7 @@ export default function AdminPaymentsPage() {
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-2 h-2 rounded-full bg-[#0e7955]" />
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-muted-foreground">
-                Admin Panel // Order Verification &amp; Grants
+                Admin Panel · Order Verification &amp; Grants
               </span>
             </div>
 
@@ -450,13 +452,13 @@ export default function AdminPaymentsPage() {
 
               <div className="mb-5">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0e7955] dark:text-[#61d9b9]">
-                  Admin Action // Manual Enrollment
+                  Admin Action · Manual Enrollment
                 </span>
                 <h3 className="text-2xl font-black text-foreground tracking-tight mt-1">
                   Grant Course Access
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Directly activate a student's course subscription after verifying manual bank transfer or fellowship grant.
+                  Directly activate a student's course subscription after verifying manual bank transfer or Campus Ambassador grant.
                 </p>
               </div>
 
@@ -504,7 +506,7 @@ export default function AdminPaymentsPage() {
                   <textarea
                     value={grantNotes}
                     onChange={(e) => setGrantNotes(e.target.value)}
-                    placeholder="e.g. Verified UPI transfer ref #39482, or Campus Ambassador Fellowship scholarship"
+                    placeholder="e.g. Verified UPI transfer ref #39482, or Campus Ambassador scholarship"
                     rows={3}
                     className="w-full p-2.5 rounded-xl border border-border bg-card text-foreground text-xs focus:outline-none focus:border-primary"
                   />

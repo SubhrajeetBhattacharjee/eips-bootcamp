@@ -117,13 +117,30 @@ export async function verifyAndLinkWalletAction({
       return { success: false, error: 'Challenge expired. Please generate a new signature.' };
     }
 
-    // Verify HMAC
+    // Verify HMAC in constant time & enforce single-use nonce
     const expectedPayload = `${userId}:${nonce}:${issuedTime}:${cleanAddress}`;
     const expectedHmac = crypto.createHmac('sha256', SIWE_SECRET).update(expectedPayload).digest('hex');
 
-    if (token !== expectedHmac) {
+    const tokenBuf = Buffer.from(token, 'utf8');
+    const expectedBuf = Buffer.from(expectedHmac, 'utf8');
+    if (tokenBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(tokenBuf, expectedBuf)) {
       return { success: false, error: 'Challenge authenticity check failed.' };
     }
+
+    const replayIdentifier = `siwe-used:${nonce}`;
+    const alreadyUsed = await prisma.verification.findFirst({
+      where: { identifier: replayIdentifier },
+    });
+    if (alreadyUsed) {
+      return { success: false, error: 'Verification challenge has already been used.' };
+    }
+    await prisma.verification.create({
+      data: {
+        identifier: replayIdentifier,
+        value: cleanAddress,
+        expiresAt: new Date(Date.now() + 20 * 60 * 1000),
+      },
+    });
 
     // 3. Check if wallet is already linked to another user
     const existing = await prisma.user.findFirst({

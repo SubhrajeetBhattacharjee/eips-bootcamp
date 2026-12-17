@@ -124,7 +124,7 @@ export function SystemOverview({ metrics }: SystemOverviewProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {/* System Health Metrics */}
-      <div className="lg:col-span-3 rounded-xl border border-emerald-500/20 bg-background/40 backdrop-blur-xl overflow-hidden shadow-lg shadow-emerald-500/10 p-6">
+      <div className="lg:col-span-3 rounded-2xl border-2 border-[#dcdad3] dark:border-white/15 bg-card overflow-hidden shadow-[4px_4px_0px_#0e7955] dark:shadow-[4px_4px_0px_rgba(97,217,185,0.2)] p-6">
         <h3 className="text-foreground font-semibold text-lg mb-6">System Status</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

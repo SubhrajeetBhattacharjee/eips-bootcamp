@@ -16,7 +16,7 @@ export function ApplicationsHero() {
             <div className="p-2 bg-emerald-500/20 rounded-lg border border-emerald-500/30">
               <Users className="w-6 h-6 text-emerald-400" />
             </div>
-            <h1 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-foreground via-emerald-500 to-emerald-400 bg-clip-text text-transparent">
+            <h1 className="text-4xl lg:text-5xl font-bold text-foreground">
               Applications
             </h1>
           </div>

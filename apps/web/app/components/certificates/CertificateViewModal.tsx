@@ -168,7 +168,7 @@ export function CertificateViewModal({
           {/* Crest / Header */}
           <div className="space-y-1 mb-6">
             <div className="inline-flex items-center gap-2 text-primary dark:text-emerald-400 text-xs sm:text-sm font-mono font-black uppercase tracking-[0.25em]">
-              <span>ETHSHALA PROTOCOL LEARNING FELLOWSHIP</span>
+              <span>ETHSHALA PROTOCOL EDUCATION</span>
             </div>
             <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
               Official Ethereum Developer Standards & Verification

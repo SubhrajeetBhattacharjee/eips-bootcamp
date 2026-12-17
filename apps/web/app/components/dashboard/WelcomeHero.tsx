@@ -12,31 +12,21 @@ type WelcomeHeroProps = {
 
 export function WelcomeHero({ user }: WelcomeHeroProps) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[#075945]/15 bg-white/85 backdrop-blur-md shadow-xs min-h-[200px]">
-      {/* Background glow effects */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-20 right-20 w-80 h-80 bg-[#075945]/10 rounded-full blur-3xl" />
-        <div className="absolute top-10 right-10 w-40 h-40 bg-[#61d9b9]/15 rounded-full blur-2xl" />
-        {/* Subtle grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.035]"
-          style={{
-            backgroundImage: `linear-gradient(#075945 1px, transparent 1px), linear-gradient(90deg, #075945 1px, transparent 1px)`,
-            backgroundSize: '32px 32px',
-          }}
-        />
-      </div>
+    <div className="relative overflow-hidden rounded-2xl border-2 border-[#dcdad3] dark:border-white/15 bg-card min-h-[200px] shadow-[4px_4px_0px_#0e7955]">
+      {/* Subtle blueprint line grid */}
+      <div
+        className="absolute inset-0 opacity-[0.04] pointer-events-none"
+        style={{
+          backgroundImage: `linear-gradient(#0e7955 1px, transparent 1px), linear-gradient(90deg, #0e7955 1px, transparent 1px)`,
+          backgroundSize: '40px 40px',
+        }}
+      />
 
-      {/* Ethereum crystal placeholder — right side */}
+      {/* Ethereum crystal illustration — right side */}
       <div className="absolute right-0 top-0 bottom-0 w-[280px] lg:w-[380px] flex items-center justify-center pointer-events-none">
-        {/* Glow base */}
-        <div className="absolute bottom-4 right-16 w-48 h-8 bg-[#075945]/15 blur-2xl rounded-full" />
         {/* Crystal box */}
         <div className="relative flex flex-col items-center">
           <div className="relative">
-            {/* Outer glow rings */}
-            <div className="absolute inset-0 -m-8 rounded-full bg-[#61d9b9]/15 blur-xl" />
-            <div className="absolute inset-0 -m-4 rounded-full bg-[#075945]/15 blur-md" />
             {/* Diamond */}
             <svg viewBox="0 0 120 160" className="w-24 sm:w-28 h-32 sm:h-36 drop-shadow-[0_4px_24px_rgba(7,89,69,0.25)]" fill="none">
               <defs>

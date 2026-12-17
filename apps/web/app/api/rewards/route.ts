@@ -5,11 +5,8 @@ import { getApiBaseUrl, getInternalApiKey } from '@/app/lib/api';
 import { REWARDS_DATA } from '@/app/lib/rewards';
 import { prisma } from '@/app/lib/prisma';
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
-    const url = new URL(request.url);
-    const userId = url.searchParams.get('userId');
-
     let sessionUserId: string | undefined;
     try {
       const session = await auth.api.getSession({ headers: await headers() });
@@ -18,10 +15,11 @@ export async function GET(request: Request) {
       // transient session read
     }
 
-    const effectiveUserId = sessionUserId || userId;
-    if (!effectiveUserId) {
-      return NextResponse.json({ message: 'Missing userId' }, { status: 400 });
+    if (!sessionUserId) {
+      return NextResponse.json({ message: 'Authentication required' }, { status: 401 });
     }
+
+    const effectiveUserId = sessionUserId;
 
     try {
       const res = await fetch(`${getApiBaseUrl()}/rewards/${effectiveUserId}`, {

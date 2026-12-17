@@ -64,10 +64,7 @@ export function CompetitionsList({
       
       {/* Active Competition Spotlight Hero */}
       {activeContest && (
-        <div className="relative rounded-3xl bg-gradient-to-br from-card via-card to-accent/40 border border-border/80 p-6 sm:p-8 shadow-sm overflow-hidden">
-          {/* Ambient Glow */}
-          <div className="pointer-events-none absolute -top-12 -right-12 w-80 h-80 rounded-full bg-primary/10 dark:bg-emerald-500/15 blur-3xl" />
-
+        <div className="relative rounded-2xl bg-card border-2 border-[#dcdad3] dark:border-white/20 p-6 sm:p-8 shadow-[5px_5px_0px_#0e7955] overflow-hidden">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             
             <div className="max-w-2xl space-y-3">

@@ -66,6 +66,7 @@ export default function LeaderboardTable({ users }: Props) {
                             <img
                               src={u.avatarUrl}
                               alt={u.name}
+                              referrerPolicy="no-referrer"
                               className="w-full h-full object-cover"
                             />
                           ) : (

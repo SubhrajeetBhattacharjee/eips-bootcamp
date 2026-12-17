@@ -15,7 +15,7 @@ const highlights = [
   // },
   {
     title: 'EIP Hub',
-    description: 'Four days of Understanding EIPs, Protocol & Core Ethereum, Applications & ERC Standards,Enterprise & Adoption',
+    description: 'Four days of Understanding EIPs, Protocol & Core Ethereum, Applications & ERC Standards, Enterprise & Adoption',
     image: '/events/devcon/EIPHub.webp',
   },
 ];
@@ -42,7 +42,7 @@ export function DevconSection() {
             <span className="h-1.5 w-1.5 rounded-full bg-[#f8bd36]" />
           </div>
 
-          <h2 className="font-sans max-w-xl text-[clamp(2.5rem,5vw,4.25rem)] font-black leading-[1.02] tracking-tight text-white">
+          <h2 className="font-sans max-w-2xl text-[clamp(2.5rem,5vw,4.25rem)] font-black leading-[1.02] tracking-tight text-white">
             Devcon{' '}
             <span className="relative inline-block text-[#61d9b9]">
               Highlights
@@ -62,7 +62,7 @@ export function DevconSection() {
             </span>
           </h2>
 
-          <p className="mt-7 max-w-lg text-[17px] font-medium leading-[1.5] text-white/70 sm:text-[18px]">
+          <p className="mt-7 max-w-xl text-[17px] font-medium leading-[1.5] text-white/70 sm:text-[18px]">
             Four days of builders, thinkers and community at Devcon Mumbai.
           </p>
 

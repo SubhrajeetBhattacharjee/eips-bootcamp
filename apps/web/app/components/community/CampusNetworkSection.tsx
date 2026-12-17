@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Globe, MapPin, Users, ExternalLink, Sparkles, ArrowRight } from 'lucide-react';
+import { Globe, MapPin, Users, ExternalLink, Calendar, ArrowRight } from 'lucide-react';
 
 interface College {
   id: string;
@@ -94,13 +94,9 @@ export const CampusNetworkSection: React.FC = () => {
 
   return (
     <div className="relative w-full">
-      {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute -left-20 top-1/3 h-80 w-80 rounded-full bg-[#61d9b9]/10 blur-[140px]" />
-      <div className="pointer-events-none absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-[#f8bd36]/5 blur-[140px]" />
-
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-white/10">
-        <div className="max-w-2xl">
+        <div className="max-w-3xl">
           <div className="flex items-center gap-2 mb-3">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#075945]/40 text-[#61d9b9] border border-[#61d9b9]/30">
               <Globe size={15} />
@@ -120,7 +116,7 @@ export const CampusNetworkSection: React.FC = () => {
           <h2 className="font-sans text-[clamp(2.5rem,5vw,4rem)] font-black leading-[1.02] tracking-tight text-white">
             College Partnerships
           </h2>
-          <p className="mt-4 text-[16px] sm:text-[18px] text-white/70 max-w-xl font-medium leading-relaxed">
+          <p className="mt-4 text-[16px] sm:text-[18px] text-white/70 max-w-2xl font-medium leading-relaxed">
             Collaborating with engineering universities across India to conduct developer bootcamps, workshops, and build student Web3 communities.
           </p>
         </div>
@@ -135,17 +131,15 @@ export const CampusNetworkSection: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as 'engaged' | 'potential')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 ${
-                  isSelected
-                    ? 'bg-[#61d9b9] text-[#091a14] shadow-[4px_4px_0px_rgba(248,189,54,0.35)] border border-[#61d9b9]'
-                    : 'text-white/65 hover:text-white hover:bg-white/10 border border-transparent'
-                }`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 ${isSelected
+                  ? 'bg-[#61d9b9] text-[#091a14] shadow-[4px_4px_0px_rgba(248,189,54,0.35)] border border-[#61d9b9]'
+                  : 'text-white/65 hover:text-white hover:bg-white/10 border border-transparent'
+                  }`}
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
-                    isSelected ? 'bg-[#f8bd36] text-black' : 'bg-white/10 text-white/70'
-                  }`}
+                  className={`text-[10px] font-black px-2 py-0.5 rounded-full ${isSelected ? 'bg-[#f8bd36] text-black' : 'bg-white/10 text-white/70'
+                    }`}
                 >
                   {count}
                 </span>
@@ -189,7 +183,7 @@ export const CampusNetworkSection: React.FC = () => {
             100% Free
           </p>
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/55 mt-1">
-            Open-Source Education
+            Campus Workshops
           </p>
         </div>
       </div>
@@ -199,7 +193,7 @@ export const CampusNetworkSection: React.FC = () => {
         {displayData.map((college) => (
           <article
             key={`${activeTab}-${college.id}-${college.name}`}
-            className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0a1a15]/80 p-6 sm:p-7 shadow-[5px_5px_0px_rgba(97,217,185,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#61d9b9]/40"
+            className="flex flex-col justify-between rounded-2xl border border-white/15 bg-[#0a1a15] p-6 sm:p-7 shadow-[5px_5px_0px_rgba(97,217,185,0.12)]"
           >
             <div>
               {/* College Header: Logo + External Link */}
@@ -247,7 +241,7 @@ export const CampusNetworkSection: React.FC = () => {
 
               <div className="rounded-xl border border-white/10 bg-white/5 p-3">
                 <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-white/55 mb-1">
-                  <Sparkles size={12} className="text-[#d97706]" />
+                  <Calendar size={12} className="text-[#d97706]" />
                   {activeTab === 'potential' ? 'Status' : 'Sessions'}
                 </p>
                 <p className="font-sans text-base font-black text-[#61d9b9]">
@@ -260,7 +254,7 @@ export const CampusNetworkSection: React.FC = () => {
       </div>
 
       {/* Inviting Partnership Banner (Closing CTA) */}
-      <div className="mt-14 rounded-2xl border border-[#075945]/30 bg-gradient-to-r from-[#075945] via-[#0a1a16] to-[#040d0b] p-8 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden text-white">
+      <div className="mt-14 rounded-2xl border-2 border-[#61d9b9]/30 bg-[#064a3a] p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden text-white">
         <div className="relative z-10 max-w-xl">
           <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#f8bd36]">
             Bring ETHShala to Your Campus

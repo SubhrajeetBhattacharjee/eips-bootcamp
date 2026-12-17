@@ -100,10 +100,10 @@ export function AchievementsGrid({ achievements }: AchievementsGridProps) {
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-hide">
           {[
             { id: 'ALL', label: 'All Badges' },
-            { id: 'LEARNING', label: 'Protocol Tracks 🌱' },
-            { id: 'COMPETITION', label: 'Arenas ⚔️' },
-            { id: 'LEAGUE', label: 'Leagues 🛡️' },
-            { id: 'ENGAGEMENT', label: 'Community 🤝' },
+            { id: 'LEARNING', label: 'Protocol Tracks' },
+            { id: 'COMPETITION', label: 'Arenas' },
+            { id: 'LEAGUE', label: 'Leagues' },
+            { id: 'ENGAGEMENT', label: 'Community' },
           ].map((tab) => (
             <button
               key={tab.id}

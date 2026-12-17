@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Sparkles, CheckCircle2, ExternalLink, Shield } from 'lucide-react';
+import { Award, CheckCircle2, ExternalLink, Shield } from 'lucide-react';
 import type { NftRewardItem } from '@/app/lib/nft-rewards';
 
 interface NftBadgeCardProps {
@@ -52,10 +52,7 @@ export function NftBadgeCard({ reward, onSelectReward }: NftBadgeCardProps) {
       onClick={() => onSelectReward(reward)}
       className={`group relative flex flex-col justify-between p-5 rounded-2xl bg-card border border-border/70 ${styles.border} transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer overflow-hidden`}
     >
-      {/* Background ambient glow on hover */}
-      <div
-        className={`absolute -top-16 -right-16 w-36 h-36 rounded-full blur-2xl transition-all duration-300 pointer-events-none ${styles.glow}`}
-      />
+      {/* Accent top corner removed */}
 
       {/* Top Bar: Rarity + Status */}
       <div className="flex items-center justify-between mb-4 z-10">
@@ -71,8 +68,8 @@ export function NftBadgeCard({ reward, onSelectReward }: NftBadgeCardProps) {
             Token #{reward.tokenId}
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary bg-primary/10 border border-primary/30 px-2 py-0.5 rounded-full animate-pulse">
-            <Sparkles size={12} />
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary bg-primary/10 border border-primary/30 px-2 py-0.5 rounded-full">
+            <Award size={12} />
             Eligible to Claim
           </span>
         )}
@@ -127,7 +124,7 @@ export function NftBadgeCard({ reward, onSelectReward }: NftBadgeCardProps) {
             }}
             className="w-full py-2 px-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-primary/20 transition-all"
           >
-            <Sparkles size={13} />
+            <Award size={13} />
             Claim NFT to Wallet
           </button>
         )}

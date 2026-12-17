@@ -31,10 +31,7 @@ export function CompetitionLeaderboardHero({
     : 0;
 
   return (
-    <div className="relative rounded-3xl bg-gradient-to-br from-card via-card to-accent/40 border border-border/80 p-6 sm:p-8 shadow-xs overflow-hidden">
-      {/* Ambient Glow */}
-      <div className="pointer-events-none absolute -top-12 -right-12 w-80 h-80 rounded-full bg-amber-500/10 dark:bg-amber-400/10 blur-3xl" />
-
+    <div className="relative rounded-2xl bg-card border-2 border-[#dcdad3] dark:border-white/20 p-6 sm:p-8 shadow-[5px_5px_0px_#f8bd36] overflow-hidden">
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         
         {/* Left: Competition Title & Overview */}

@@ -11,14 +11,8 @@ interface ProgressCardProps {
 export const ProgressCard: React.FC<ProgressCardProps> = ({ percentage }) => {
   return (
     <div className="relative">
-      {/* Background Glow */}
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-600/10 to-transparent rounded-2xl blur-xl" />
-
       {/* Card */}
-      <div className="relative bg-gradient-to-br from-slate-100/90 via-slate-200/70 to-slate-300/50
-  dark:from-slate-800/80 dark:via-slate-900/60 dark:to-slate-900/40 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-8 shadow-xl">
-        {/* Background Pattern */}
-        <div className="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/5 rounded-full blur-3xl" />
+      <div className="relative bg-card border-2 border-[#dcdad3] dark:border-white/15 rounded-2xl p-8 shadow-[4px_4px_0px_#0e7955] dark:shadow-[4px_4px_0px_rgba(97,217,185,0.25)]">
 
         {/* Title */}
         <h3 className="text-lg font-bold text-foreground mb-6">Your Rewards Progress</h3>

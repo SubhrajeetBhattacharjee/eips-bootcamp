@@ -5,20 +5,20 @@
 
 :root {
   --background: #fcfbf7;
-  --foreground: #121815;
+  --foreground: #171a18;
   
   --card: #ffffff;
-  --card-foreground: #121815;
+  --card-foreground: #171a18;
   
-  --border: rgba(7, 89, 69, 0.12);
+  --border: #dcdad3;
   
-  --muted: rgba(7, 89, 69, 0.05);
-  --muted-foreground: #5c6b64;
+  --muted: #f7f8f2;
+  --muted-foreground: #555e59;
   
-  --accent: rgba(7, 89, 69, 0.08);
+  --accent: #f7f8f2;
   --accent-foreground: #075945;
   
-  --primary: #075945;
+  --primary: #064a3a;
   --primary-foreground: #ffffff;
 }
 
@@ -38,22 +38,22 @@
 }
 
 .dark {
-  --background: #091a14;
+  --background: #0d1f1a;
   --foreground: #fcfbf7;
   
-  --card: #0d211a;
+  --card: #0a1a16;
   --card-foreground: #fcfbf7;
   
-  --border: rgba(97, 217, 185, 0.16);
+  --border: rgba(255, 255, 255, 0.16);
   
-  --muted: rgba(97, 217, 185, 0.08);
-  --muted-foreground: #94a89f;
+  --muted: #06100e;
+  --muted-foreground: #9db0a7;
   
-  --accent: rgba(97, 217, 185, 0.14);
+  --accent: rgba(97, 217, 185, 0.12);
   --accent-foreground: #61d9b9;
   
-  --primary: #10b981;
-  --primary-foreground: #091a14;
+  --primary: #61d9b9;
+  --primary-foreground: #06100e;
 }
 
 @theme inline {
@@ -95,7 +95,30 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-space-grotesk), var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.zine-card {
+  background-color: var(--card);
+  border: 2px solid #d8d6ce;
+  box-shadow: 5px 5px 0px #0e7955;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dark .zine-card {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 5px 5px 0px rgba(97, 217, 185, 0.25);
+}
+
+.zine-card-gold {
+  background-color: var(--card);
+  border: 2px solid #111111;
+  box-shadow: 5px 5px 0px #f8bd36;
+}
+
+.dark .zine-card-gold {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 5px 5px 0px #f8bd36;
 }
 
 .font-caveat {
@@ -219,4 +242,29 @@ code, pre, .eip-number {
 
 .animate-pulse-glow {
   animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Card 3D Flip & Game Animations */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes card-shake {
+  0%, 100% { transform: rotateY(180deg) translateX(0); }
+  20%, 60% { transform: rotateY(180deg) translateX(-4px); }
+  40%, 80% { transform: rotateY(180deg) translateX(4px); }
+}
+
+.animate-shake {
+  animation: card-shake 0.4s ease-in-out;
 }

@@ -54,13 +54,10 @@ export const MediaSection: React.FC = () => {
       <div
         className={`
           relative rounded-2xl
-          border border-purple-500/30
-          bg-gradient-to-br from-purple-500/10 to-purple-500/5
-          backdrop-blur-xl
+          border border-[#dcdad3] dark:border-white/15
+          bg-card
           p-6
-          transition-all duration-300
-          hover:border-purple-500/60
-          hover:shadow-[0_0_30px_rgba(168,85,247,0.2)]
+          shadow-[4px_4px_0px_#0e7955]
           overflow-hidden
           flex flex-col
         `}

@@ -6,6 +6,8 @@ export type User = {
   username: string;
   name?: string | null;
   role: string;
+  walletAddress?: string | null;
+  authProviders?: string[];
   profile?: {
     fullName?: string | null;
   } | null;
@@ -213,6 +215,11 @@ export async function getDashboardData(userId: string): Promise<DashboardData> {
       prisma.user.findUnique({
         where: { id: userId },
         include: {
+          accounts: {
+            select: {
+              providerId: true,
+            },
+          },
           profile: true,
           capApplication: true,
           referralCode: {
@@ -337,12 +344,18 @@ export async function getDashboardData(userId: string): Promise<DashboardData> {
     const displayName =
       validName || dbUser.profile?.fullName || validUsername || emailPrefix || 'Explorer';
 
+    const authProviders = Array.from(
+      new Set((dbUser.accounts || []).map((a) => a.providerId))
+    );
+
     const userObj: User = {
       id: dbUser.id,
       email: dbUser.email,
       username: displayName,
       name: dbUser.name,
       role: dbUser.role || 'Student Builder',
+      walletAddress: dbUser.walletAddress || null,
+      authProviders,
       profile: dbUser.profile ? { fullName: dbUser.profile.fullName || '' } : null,
       capApplication: dbUser.capApplication ? { status: dbUser.capApplication.status } : null,
       referralCode: {

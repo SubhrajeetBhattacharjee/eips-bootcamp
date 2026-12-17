@@ -2,6 +2,7 @@ import { auth } from '@/app/lib/auth';
 import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { getApiBaseUrl, getInternalApiKey } from '@/app/lib/api';
+import { prisma } from '@/app/lib/prisma';
 
 export async function POST(
   request: Request,
@@ -24,6 +25,23 @@ export async function POST(
     const userAuth = session?.user;
     if (!userAuth || userAuth.id !== userId) {
       return NextResponse.json({ message: 'Unauthorized. Please sign in.' }, { status: 401 });
+    }
+
+    // Security guard: Paid modules must go through payment verification, never free enrollment
+    const moduleItem = await prisma.module.findUnique({
+      where: { id: resolvedParams.moduleId },
+      select: { id: true, isPremium: true, price: true },
+    });
+
+    if (!moduleItem) {
+      return NextResponse.json({ message: 'Module not found' }, { status: 404 });
+    }
+
+    if (moduleItem.isPremium || (moduleItem.price && moduleItem.price > 0)) {
+      return NextResponse.json(
+        { message: 'Payment verification is required to enroll in paid modules.' },
+        { status: 403 }
+      );
     }
 
     const res = await fetch(`${getApiBaseUrl()}/bootcamp/modules/${resolvedParams.moduleId}/subscribe`, {

@@ -87,7 +87,7 @@ function MyModulesContent() {
                   <Layers size={16} />
                   MY MODULES
                 </div>
-                <h1 className="text-5xl font-bold mb-3 bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+                <h1 className="text-5xl font-black mb-3 text-foreground tracking-tight">
                   My Modules
                 </h1>
                 <p className="text-muted-foreground text-lg max-w-2xl">
@@ -110,7 +110,7 @@ function MyModulesContent() {
                   />
                 </div>
                 <Link href="/dashboard/marketplace">
-                  <button className="flex items-center gap-2 px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-black font-bold rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+                  <button className="flex items-center gap-2 px-6 py-3 bg-[#064a3a] hover:bg-[#043328] dark:bg-[#61d9b9] dark:hover:bg-[#48d6b2] text-white dark:text-[#06100e] font-bold rounded-xl transition-all shadow-md cursor-pointer">
                     Browse Marketplace <ChevronRight size={18} />
                   </button>
                 </Link>
@@ -129,7 +129,7 @@ function MyModulesContent() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-24 border border-border/50 rounded-2xl bg-accent/5 backdrop-blur-sm">
+                <div className="text-center py-24 border-2 border-[#dcdad3] dark:border-white/15 rounded-2xl bg-card shadow-[5px_5px_0px_#0e7955] dark:shadow-[5px_5px_0px_rgba(97,217,185,0.25)]">
                   <div className="w-16 h-16 rounded-full bg-accent/50 flex items-center justify-center mx-auto mb-6 border border-border">
                     <Layers size={32} className="text-muted-foreground" />
                   </div>
@@ -151,7 +151,7 @@ function MyModulesContent() {
                     </button>
                   ) : (
                     <Link href="/dashboard/marketplace">
-                      <button className="flex items-center gap-2 px-8 py-3 mx-auto bg-emerald-500 hover:bg-emerald-400 text-black font-bold rounded-xl transition-all shadow-[0_0_30px_rgba(16,185,129,0.2)]">
+                      <button className="flex items-center gap-2 px-8 py-3 mx-auto bg-[#064a3a] hover:bg-[#043328] dark:bg-[#61d9b9] dark:hover:bg-[#48d6b2] text-white dark:text-[#06100e] font-bold rounded-xl transition-all shadow-md cursor-pointer">
                         Browse Marketplace
                       </button>
                     </Link>

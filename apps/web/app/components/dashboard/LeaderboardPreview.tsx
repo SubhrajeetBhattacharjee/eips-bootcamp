@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
 
 type LeaderboardEntry = {
@@ -20,8 +23,18 @@ const medalEmoji: Record<number, string> = {
 };
 
 function Avatar({ name, avatarUrl }: { name: string; avatarUrl?: string }) {
-  if (avatarUrl) {
-    return <img src={avatarUrl} alt={name} className="w-8 h-8 rounded-full border border-primary/20 object-cover" />;
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (avatarUrl && !imgFailed) {
+    return (
+      <img
+        src={avatarUrl}
+        alt={name}
+        referrerPolicy="no-referrer"
+        onError={() => setImgFailed(true)}
+        className="w-8 h-8 rounded-full border border-primary/20 object-cover shrink-0"
+      />
+    );
   }
   const cleanName = (name && name.toLowerCase() !== 'learner' && name.toLowerCase() !== 'explorer') ? name : 'Builder';
   const initials = cleanName.replace(/[^a-zA-Z]/g, '').slice(0, 2).toUpperCase() || 'B';
@@ -41,7 +54,7 @@ function Avatar({ name, avatarUrl }: { name: string; avatarUrl?: string }) {
 
 export function LeaderboardPreview({ leaderboard }: LeaderboardPreviewProps) {
   return (
-    <div className="bg-card text-card-foreground border border-border rounded-2xl p-5 sm:p-6 flex flex-col h-full shadow-xs hover:border-primary/30 transition-all">
+    <div className="bg-card text-card-foreground border-2 border-[#dcdad3] dark:border-white/15 rounded-2xl p-5 sm:p-6 flex flex-col h-full shadow-[4px_4px_0px_#0e7955] dark:shadow-[4px_4px_0px_rgba(97,217,185,0.25)]">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-foreground font-bold text-base">
           Quiz League <span className="text-muted-foreground font-normal text-sm">(Top 5)</span>

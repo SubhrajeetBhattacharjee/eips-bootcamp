@@ -37,7 +37,7 @@ export default function QuizLeagueLayout({ children }: QuizLeagueLayoutProps) {
       <div className="space-y-6 max-w-7xl mx-auto py-2">
         {/* Clean Sub-Navigation Pills (No duplicate branding banner) */}
         <div className="flex items-center justify-between border-b border-border/60 pb-3">
-          <nav className="flex items-center gap-2 overflow-x-auto scrollbar-none">
+          <nav className="flex flex-wrap items-center gap-2">
             {navItems.map((item) => {
               const isActive =
                 item.href === '/quiz-league'

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight, Calendar, Users, Building2, Sparkles, MapPin, Laptop, Flame, Award } from 'lucide-react';
+import { ArrowRight, Calendar, Users, Building2, BookOpen, MapPin, Laptop, Flame, Award } from 'lucide-react';
 import { gsap } from 'gsap';
 
 export const CommunityHero: React.FC = () => {
@@ -17,7 +17,7 @@ export const CommunityHero: React.FC = () => {
     { label: 'Students Reached', target: 350, suffix: '+', subtitle: 'Across HETC & MCKVIE workshops', icon: Users, color: 'text-[#075945]' },
     { label: 'Active Chapters', target: 2, suffix: '', subtitle: 'Hooghly & MCKV campuses', icon: Building2, color: 'text-[#f8bd36]' },
     { label: 'Ecosystem Events', target: 24, suffix: '+', subtitle: 'Hackathons, bootcamps & meetups', icon: Calendar, color: 'text-[#075945]' },
-    { label: 'Open Access', target: 100, suffix: '%', subtitle: 'Free developer education', icon: Sparkles, color: 'text-[#f8bd36]' },
+    { label: 'Campus Workshops', target: 100, suffix: '%', subtitle: 'Free for student clubs', icon: BookOpen, color: 'text-[#f8bd36]' },
   ];
 
   const communityMoments = [
@@ -63,7 +63,7 @@ export const CommunityHero: React.FC = () => {
           { scale: 1, opacity: 1, y: 0, duration: 0.5 }
         );
       }
-      
+
       // Title reveal
       if (titleRef.current) {
         tl.fromTo(
@@ -73,7 +73,7 @@ export const CommunityHero: React.FC = () => {
           '-=0.2'
         );
       }
-      
+
       // Description reveal
       if (descRef.current) {
         tl.fromTo(
@@ -83,7 +83,7 @@ export const CommunityHero: React.FC = () => {
           '-=0.3'
         );
       }
-      
+
       // CTA buttons
       if (ctaRef.current) {
         tl.fromTo(
@@ -93,18 +93,18 @@ export const CommunityHero: React.FC = () => {
           '-=0.3'
         );
       }
-      
+
       // 3 Mosaic Cards stagger reveal
       if (cardsRef.current && cardsRef.current.children.length > 0) {
         tl.fromTo(
           cardsRef.current.children,
           { y: 30, opacity: 0, scale: 0.98 },
-          { 
-            y: 0, 
-            opacity: 1, 
-            scale: 1, 
-            duration: 0.6, 
-            stagger: 0.1, 
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            stagger: 0.1,
             ease: 'power2.out',
             clearProps: 'opacity,transform',
           },
@@ -166,14 +166,10 @@ export const CommunityHero: React.FC = () => {
 
   return (
     <div ref={containerRef} className="relative w-full">
-      {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-[#075945]/10 blur-[160px]" />
-      <div className="pointer-events-none absolute top-40 right-10 h-80 w-80 rounded-full bg-[#f8bd36]/10 blur-[150px]" />
-
       {/* 1. Grand Centered Masthead (Light Theme) */}
-      <div className="relative z-10 mx-auto max-w-4xl text-center">
+      <div className="relative z-10 mx-auto max-w-5xl text-center">
         {/* Live Ecosystem Pulse Badge */}
-        <div ref={badgeRef} className="inline-flex items-center gap-2.5 rounded-full border border-[#075945]/20 bg-[#075945]/10 px-4 py-1.5 backdrop-blur-md mb-6 shadow-sm">
+        <div ref={badgeRef} className="inline-flex items-center gap-2.5 rounded-full border border-[#075945]/25 bg-[#d8f0dd] px-4 py-1.5 mb-6 shadow-xs">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#075945] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#075945]" />
@@ -189,16 +185,15 @@ export const CommunityHero: React.FC = () => {
 
         {/* Big Bold Centered Headline */}
         <h1 ref={titleRef} className="font-sans text-[clamp(2.75rem,5.5vw,5rem)] font-black leading-[0.98] tracking-tight text-[#111]">
-          Building the grassroots{' '}
-          <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#075945] via-[#0e7955] to-[#d97706] mt-1">
-            Web3 Community.
+          Students learning &amp; building{' '}
+          <span className="block text-[#075945] mt-1">
+            Ethereum together.
           </span>
         </h1>
 
         {/* Centered Descriptive Paragraph */}
-        <p ref={descRef} className="mt-6 text-[17px] sm:text-[20px] font-medium leading-[1.5] text-[#333] max-w-2xl mx-auto">
-          From first technical sessions to hackathons and smart contract development.
-          Connecting student developers, campus ambassadors, and open-source contributors across universities in India.
+        <p ref={descRef} className="mt-6 text-[17px] sm:text-[20px] font-medium leading-[1.5] text-[#333] max-w-3xl mx-auto">
+          From first campus workshops to hackathons and smart contract projects, we connect student developers, campus leads, and open-source contributors across colleges in India.
         </p>
 
         {/* Action Buttons Row */}
@@ -247,11 +242,10 @@ export const CommunityHero: React.FC = () => {
               key={moment.chapter}
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
-              className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-300 will-change-transform ${
-                moment.featured
-                  ? 'border-[#075945]/40 bg-white shadow-2xl shadow-[#075945]/15 md:scale-[1.02]'
-                  : 'border-gray-200 bg-white shadow-lg hover:border-gray-300'
-              }`}
+              className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-300 will-change-transform ${moment.featured
+                ? 'border-[#075945]/40 bg-white shadow-2xl shadow-[#075945]/15 md:scale-[1.02]'
+                : 'border-gray-200 bg-white shadow-lg hover:border-gray-300'
+                }`}
             >
               {/* Photo Banner with Zoom effect */}
               <div className="relative aspect-[16/11] w-full overflow-hidden bg-gray-100">
@@ -303,7 +297,7 @@ export const CommunityHero: React.FC = () => {
           return (
             <div
               key={item.label}
-              className="group flex flex-col justify-between rounded-2xl border border-gray-200 bg-white/90 p-5 shadow-sm transition-all duration-300 hover:border-[#075945]/40 hover:shadow-md hover:-translate-y-1"
+              className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#666]">
@@ -314,8 +308,8 @@ export const CommunityHero: React.FC = () => {
                 </div>
               </div>
               <div>
-                <p 
-                  data-target={item.target} 
+                <p
+                  data-target={item.target}
                   data-suffix={item.suffix}
                   className={`stat-number font-sans text-3xl sm:text-4xl font-black tracking-tight ${item.color}`}
                 >

@@ -11,7 +11,7 @@ interface ReferralAnalyticsCardProps {
 
 export function ReferralAnalyticsCard({ data }: ReferralAnalyticsCardProps) {
   return (
-    <div className="rounded-xl border border-emerald-500/20 bg-background/40 backdrop-blur-xl overflow-hidden shadow-lg shadow-emerald-500/10 p-6">
+    <div className="rounded-2xl border-2 border-[#dcdad3] dark:border-white/15 bg-card overflow-hidden shadow-[4px_4px_0px_#0e7955] dark:shadow-[4px_4px_0px_rgba(97,217,185,0.2)] p-6">
       <h3 className="text-foreground font-semibold text-lg mb-6 flex items-center gap-2">
         <Share2 className="w-5 h-5 text-blue-400" />
         Referral Performance

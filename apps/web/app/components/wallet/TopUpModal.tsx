@@ -50,7 +50,7 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
   const handlePurchase = async (pkg: typeof PACKAGES[0]) => {
     setLoadingId(pkg.id);
     try {
-      const res = await topUpCoinsAction(pkg.coins, pkg.name);
+      const res = await topUpCoinsAction(pkg.id);
       if (res.success && res.newBalance !== undefined) {
         toast.success(`Successfully added ${pkg.coins.toLocaleString()} ESHC coins to your wallet!`);
         onSuccess(res.newBalance);
@@ -68,7 +68,7 @@ export function TopUpModal({ isOpen, onClose, onSuccess }: TopUpModalProps) {
   const handleTestFaucet = async () => {
     setLoadingId('faucet');
     try {
-      const res = await topUpCoinsAction(100, 'Student Test Faucet');
+      const res = await topUpCoinsAction('faucet');
       if (res.success && res.newBalance !== undefined) {
         toast.success('Claimed 100 ESHC from student test faucet!');
         onSuccess(res.newBalance);

@@ -16,11 +16,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const baseStyles = 'inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]';
     
     const variants = {
-      primary: 'bg-emerald-500 hover:bg-emerald-400 text-black shadow-[0_0_20px_rgba(16,185,129,0.2)] hover:shadow-[0_0_30px_rgba(16,185,129,0.35)]',
-      secondary: 'bg-white/5 hover:bg-white/10 text-foreground border border-white/10',
-      outline: 'bg-transparent border border-border hover:border-emerald-500/50 text-foreground hover:bg-emerald-500/5',
+      primary: 'bg-[#064a3a] hover:bg-[#043328] text-white dark:bg-[#61d9b9] dark:hover:bg-[#48d6b2] dark:text-[#06100e] shadow-md',
+      secondary: 'bg-muted hover:bg-accent text-foreground border border-border',
+      outline: 'bg-white dark:bg-transparent border-2 border-[#e5e7eb] dark:border-white/20 hover:border-[#075945] dark:hover:border-[#61d9b9] text-foreground',
       ghost: 'bg-transparent hover:bg-accent text-muted-foreground hover:text-foreground',
-      danger: 'bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/20',
+      danger: 'bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/25',
     };
 
     const sizes = {

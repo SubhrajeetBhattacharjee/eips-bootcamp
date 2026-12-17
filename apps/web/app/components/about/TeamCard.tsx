@@ -72,7 +72,7 @@ export default function TeamCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group relative flex flex-col sm:flex-row gap-5 rounded-2xl border border-white/10 bg-[#0a1a15]/80 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#61d9b9]/50 hover:shadow-2xl hover:shadow-[#075945]/30 will-change-transform"
+      className="group relative flex flex-col sm:flex-row gap-5 rounded-2xl border-2 border-white/15 bg-[#0a1a15] p-6 shadow-[4px_4px_0px_#0e7955] transition-colors duration-200 hover:border-[#61d9b9]/45 will-change-transform"
     >
       {/* Avatar Container with Gradient Border */}
       <div className="relative shrink-0">

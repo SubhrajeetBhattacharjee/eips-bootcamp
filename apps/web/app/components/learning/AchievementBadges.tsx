@@ -61,12 +61,9 @@ export const AchievementBadges = ({ stats }: { stats?: any }) => {
         {badges.map((badge) => {
           const Icon = badge.icon;
           return (
-            <div key={badge.id} className="relative group">
-              <div className={`p-4 rounded-xl border flex flex-col items-center text-center h-full transition-all duration-300 ${getColorClasses(badge.color, badge.unlocked)} ${badge.unlocked ? 'hover:-translate-y-1 hover:scale-105' : 'opacity-60 grayscale'}`}>
+            <div key={badge.id} className="relative">
+              <div className={`p-4 rounded-xl border flex flex-col items-center text-center h-full transition-colors ${getColorClasses(badge.color, badge.unlocked)} ${badge.unlocked ? '' : 'opacity-60 grayscale'}`}>
                 <div className="mb-3 relative">
-                  {badge.unlocked && (
-                    <div className="absolute inset-0 bg-current opacity-20 blur-xl rounded-full" />
-                  )}
                   <Icon size={32} className="relative z-10" />
                 </div>
                 <h4 className={`text-sm font-bold mb-1 ${badge.unlocked ? 'text-foreground' : 'text-muted-foreground'}`}>{badge.name}</h4>

@@ -3,11 +3,8 @@ import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { getDashboardData } from '@/app/lib/dashboard';
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
-    const url = new URL(request.url);
-    const queryUserId = url.searchParams.get('userId');
-
     let sessionUserId: string | undefined;
     try {
       const session = await auth.api.getSession({ headers: await headers() });
@@ -16,13 +13,11 @@ export async function GET(request: Request) {
       console.warn('Session check warning in /api/dashboard:', authErr);
     }
 
-    const effectiveUserId = sessionUserId || queryUserId;
-
-    if (!effectiveUserId) {
-      return NextResponse.json({ message: 'Missing user identification' }, { status: 401 });
+    if (!sessionUserId) {
+      return NextResponse.json({ message: 'Authentication required' }, { status: 401 });
     }
 
-    const dashboard = await getDashboardData(effectiveUserId);
+    const dashboard = await getDashboardData(sessionUserId);
     return NextResponse.json(dashboard);
   } catch (error: any) {
     console.error('Dashboard API Error:', error);

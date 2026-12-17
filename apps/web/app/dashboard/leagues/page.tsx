@@ -54,7 +54,7 @@ export default function LeaguesPage() {
   }, [isPending, isSignedIn, user?.id, router, fetchLeagues]);
 
   if (isPending || (loading && !leagueData)) {
-    return <LoadingScreen text="Assembling division cohorts and standings..." />;
+    return <LoadingScreen text="Loading league standings..." />;
   }
 
   if (error || !leagueData) {

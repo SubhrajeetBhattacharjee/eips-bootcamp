@@ -290,7 +290,7 @@ export default function CompetitionDetailPage({
                 className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 mx-auto shadow-md transition-all cursor-pointer disabled:opacity-50"
               >
                 <Play size={16} />
-                <span>{starting ? 'Initializing Arena Timer...' : 'Start Contest Arena Now'}</span>
+                <span>{starting ? 'Starting Timer...' : 'Start Challenge Now'}</span>
               </button>
               <p className="text-[11px] text-muted-foreground mt-2">
                 Your {competition.durationMinutes}-minute countdown will begin immediately.

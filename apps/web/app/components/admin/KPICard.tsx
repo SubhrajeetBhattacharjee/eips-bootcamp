@@ -56,17 +56,10 @@ export function KPICard({ title, value, change, icon: Icon, color }: KPICardProp
 
   return (
     <div className={`
-      relative overflow-hidden rounded-xl border backdrop-blur-xl
-      transition-all duration-300 hover:scale-105
-      ${colors.bg} ${colors.border} ${colors.glow}
+      relative overflow-hidden rounded-2xl border-2 border-[#dcdad3] dark:border-white/15 bg-card
+      shadow-[4px_4px_0px_#0e7955] dark:shadow-[4px_4px_0px_rgba(97,217,185,0.2)]
       p-6 min-h-[160px] flex flex-col justify-between
-      group cursor-default
     `}>
-      {/* Background gradient effect */}
-      <div className={`
-        absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300
-        bg-gradient-to-br from-transparent via-transparent to-transparent
-      `} />
       
       {/* Top section: Icon and Title */}
       <div className="flex items-start justify-between relative z-10">

@@ -25,6 +25,9 @@ export async function POST(req: NextRequest) {
     if (!ALLOWED_EXTENSIONS.has(extension)) {
       return NextResponse.json({ error: "File type not allowed" }, { status: 400 });
     }
+    if (file.size > 10 * 1024 * 1024) {
+      return NextResponse.json({ error: "File exceeds 10 MB limit" }, { status: 400 });
+    }
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);

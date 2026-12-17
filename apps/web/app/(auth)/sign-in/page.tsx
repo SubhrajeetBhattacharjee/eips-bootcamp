@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Mail, KeyRound, ArrowRight, RefreshCw, AlertCircle, ArrowLeft } from "lucide-react";
 import { toast } from 'sonner';
+import { WalletLoginButton } from '@/app/components/auth/WalletLoginButton';
 
 export default function SignIn() {
   const [email, setEmail] = useState('');
@@ -144,7 +145,7 @@ export default function SignIn() {
           Welcome Back
         </h2>
         <p className="mt-1 text-sm text-[#666]">
-          Sign in to continue your learning journey
+          Sign in to pick up where you left off
         </p>
       </div>
 
@@ -180,6 +181,13 @@ export default function SignIn() {
           </>
         )}
       </button>
+
+      {/* Wallet Sign In */}
+      <WalletLoginButton
+        label="Continue with Ethereum Wallet"
+        disabled={loadingGoogle || loading}
+        onError={setError}
+      />
 
       {/* Divider */}
       <div className="my-5 flex items-center gap-3">
@@ -308,7 +316,7 @@ export default function SignIn() {
           </Link>
         </p>
         <p className="mt-1.5 text-[11px] text-[#888]">
-          🔒 Fast, passwordless &amp; secure on-boarding.
+          Quick, passwordless, and secure sign-in.
         </p>
       </div>
     </div>

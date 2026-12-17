@@ -64,7 +64,7 @@ export default function DashboardPage() {
   if (isPending || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
-        <LoadingScreen text="INITIALIZING DASHBOARD..." />
+        <LoadingScreen text="Loading your dashboard..." />
       </div>
     );
   }
@@ -78,7 +78,7 @@ export default function DashboardPage() {
           </div>
           <h2 className="text-2xl font-black text-foreground">Could Not Load Dashboard</h2>
           <p className="text-muted-foreground text-sm max-w-md">
-            We encountered an issue syncing with the campus protocol state. Please retry to reconnect.
+            We couldn&apos;t load your dashboard right now. Please give it another try.
           </p>
           <button
             onClick={() => loadDashboard()}
@@ -104,6 +104,8 @@ export default function DashboardPage() {
           user={{
             username: displayName,
             role: dashboard.user.role || 'Student Builder',
+            walletAddress: dashboard.user.walletAddress ?? null,
+            authProviders: dashboard.user.authProviders || [],
           }}
           xp={dashboard.xp}
           referralsCount={dashboard.referralsCount}

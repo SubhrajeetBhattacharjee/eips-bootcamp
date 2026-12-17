@@ -91,7 +91,7 @@ export const TIER_CONFIG: Record<
     badgeColor: 'bg-blue-500/15 dark:bg-blue-500/25',
     textColor: 'text-blue-600 dark:text-blue-300',
     borderColor: 'border-blue-500/30',
-    description: 'Elite protocol contributors preparing for fellowship credentials.',
+    description: 'Elite protocol contributors preparing for Campus Ambassador credentials.',
     minXpToStay: 800,
   },
   MASTER: {

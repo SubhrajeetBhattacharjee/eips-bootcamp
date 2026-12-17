@@ -52,12 +52,8 @@ export const LearningStatsGrid = ({ stats }: { stats?: any }) => {
         return (
           <div
             key={index}
-            className="group relative overflow-hidden rounded-2xl bg-card border border-border p-6 hover:border-border transition-all duration-300"
+            className="relative overflow-hidden rounded-2xl bg-card border border-border p-6"
           >
-            {/* Background Glow */}
-            <div
-              className={`absolute -right-6 -top-6 w-24 h-24 rounded-full blur-2xl opacity-20 group-hover:opacity-30 transition-opacity ${stat.bgColor}`}
-            />
             
             <div className="flex items-center gap-4 relative z-10">
               <div

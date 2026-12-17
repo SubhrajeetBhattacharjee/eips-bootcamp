@@ -54,7 +54,7 @@ export default function CertificatesPage() {
   }, [isPending, isSignedIn, user?.id, router, loadCertificates]);
 
   if (isPending || (loading && certificates.length === 0)) {
-    return <LoadingScreen text="Retrieving verified credentials..." />;
+    return <LoadingScreen text="Loading your certificates..." />;
   }
 
   if (error) {
@@ -82,7 +82,7 @@ export default function CertificatesPage() {
             <div className="flex items-center gap-2 mb-1">
               <span className="w-1.5 h-1.5 rounded-full bg-primary dark:bg-emerald-400" />
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-muted-foreground">
-                Verified Credentials // Academic Standards
+                Verified Credentials · Course Certificates
               </span>
             </div>
 
@@ -91,7 +91,7 @@ export default function CertificatesPage() {
             </h1>
 
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 max-w-xl leading-relaxed">
-              Official verifiable credentials for Ethereum protocol tracks, coursework distinctions, and campus fellowships.
+              Official verifiable credentials for Ethereum protocol tracks, coursework distinctions, and Campus Ambassadors.
             </p>
           </div>
 

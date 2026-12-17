@@ -75,7 +75,7 @@ export default function WalletPage() {
     .reduce((acc, t) => acc + Math.abs(t.amount), 0);
 
   if (isPending || loading) {
-    return <LoadingScreen text="SYNCHRONIZING STUDENT WALLET & COIN TREASURY..." />;
+    return <LoadingScreen text="Loading your wallet and coins..." />;
   }
 
   return (
@@ -89,7 +89,7 @@ export default function WalletPage() {
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-2 h-2 rounded-full bg-[#f8bd36]" />
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-muted-foreground">
-                Base L2 // Treasury & Rewards
+                Base L2 · Coins &amp; Rewards
               </span>
             </div>
 
@@ -97,8 +97,8 @@ export default function WalletPage() {
               Student Wallet &amp; Treasury
             </h1>
 
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-xl">
-              Manage your ETHShala Coins (ESHC), inspect on-chain Base credentials, and review your reward transaction ledger.
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-2xl">
+              Check your ETHShala Coin (ESHC) balance, connect your Base wallet, and keep track of everything you&apos;ve earned and spent.
             </p>
           </div>
 

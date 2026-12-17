@@ -35,32 +35,23 @@ export const LearningHero: React.FC<LearningHeroProps> = ({ userName = 'User', s
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-950/5 via-background to-background dark:from-[#0d1a12] dark:via-[#0a0f0d] dark:to-[#080808] min-h-[160px]">
-      {/* Background glow effects */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-20 right-20 w-80 h-80 bg-emerald-500/8 rounded-full blur-3xl" />
-        <div className="absolute top-10 right-10 w-40 h-40 bg-emerald-400/5 rounded-full blur-2xl" />
-        {/* Subtle grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, #10b981 1px, transparent 0)`,
-            backgroundSize: '32px 32px',
-          }}
-        />
-      </div>
+    <div className="relative overflow-hidden rounded-2xl border-2 border-[#dcdad3] dark:border-white/15 bg-card min-h-[160px] shadow-[4px_4px_0px_#0e7955]">
+      {/* Subtle blueprint line grid */}
+      <div
+        className="absolute inset-0 opacity-[0.04] pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(#0e7955 1px, transparent 1px), linear-gradient(90deg, #0e7955 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+        }}
+      />
 
-      {/* Ethereum crystal placeholder — right side */}
+      {/* Ethereum crystal illustration — right side */}
       <div className="absolute right-0 top-0 bottom-0 w-[320px] lg:w-[400px] flex items-center justify-center pointer-events-none">
-        {/* Glow base */}
-        <div className="absolute bottom-0 right-16 w-48 h-8 bg-emerald-500/20 blur-2xl rounded-full" />
-        {/* Crystal placeholder box */}
+        {/* Crystal box */}
         <div className="relative flex flex-col items-center">
-          {/* Ethereum diamond SVG (placeholder for real image) */}
+          {/* Ethereum diamond SVG */}
           <div className="relative">
-            {/* Outer glow rings */}
-            <div className="absolute inset-0 -m-8 rounded-full bg-emerald-500/5 blur-xl" />
-            <div className="absolute inset-0 -m-4 rounded-full bg-emerald-500/10 blur-md" />
             {/* Diamond */}
             <svg viewBox="0 0 120 160" className="w-28 h-36 drop-shadow-[0_0_30px_rgba(16,185,129,0.6)]" fill="none">
               <defs>

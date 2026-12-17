@@ -101,7 +101,7 @@ export default async function CertificateVerificationPage({
           {/* Heading */}
           <div className="space-y-1 mb-6">
             <p className="text-xs font-mono font-black uppercase tracking-[0.25em] text-primary dark:text-emerald-400">
-              ETHSHALA PROTOCOL LEARNING FELLOWSHIP
+              ETHSHALA PROTOCOL EDUCATION
             </p>
             <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
               Official Verified Ethereum Developer Standards

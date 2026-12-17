@@ -43,9 +43,6 @@ export function LeagueHero({ data }: LeagueHeroProps) {
 
   return (
     <section className="relative w-full pt-2 pb-6">
-      {/* Ambient background glow */}
-      <div className="pointer-events-none absolute -top-12 left-1/3 w-[500px] h-60 rounded-full bg-primary/10 dark:bg-emerald-500/10 blur-[130px]" />
-
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-border/60">
         
         {/* Left: Division Badge & Header */}

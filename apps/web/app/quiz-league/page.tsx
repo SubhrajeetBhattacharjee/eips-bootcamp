@@ -10,7 +10,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Trophy,
-  Sparkles,
+  Zap,
   Calendar,
   Layers,
   HelpCircle,
@@ -66,24 +66,15 @@ export default function QuizLeagueOverviewPage() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
-    // Instant cache-first load (SWR pattern)
     try {
-      const cached = sessionStorage.getItem('ethshala_quiz_overview');
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        setData(parsed);
-        setLoading(false);
-      }
+      sessionStorage.removeItem('ethshala_quiz_overview');
     } catch {}
 
-    fetch('/api/quiz-league/overview')
+    fetch('/api/quiz-league/overview', { cache: 'no-store' })
       .then((res) => res.json())
       .then((json) => {
         if (!json.error) {
           setData(json);
-          try {
-            sessionStorage.setItem('ethshala_quiz_overview', JSON.stringify(json));
-          } catch {}
         }
       })
       .catch((err) => console.error(err))
@@ -138,10 +129,8 @@ export default function QuizLeagueOverviewPage() {
 
   return (
     <div className="w-full space-y-10">
-      {/* 1. HERO MASTHEAD: Clean, open, seamless layout without boxed containers */}
+      {/* 1. HERO MASTHEAD: Clean editorial layout */}
       <section className="relative w-full pt-2 pb-6">
-        {/* Soft Ambient Glow */}
-        <div className="pointer-events-none absolute -top-12 left-1/4 w-[500px] h-64 rounded-full bg-primary/10 dark:bg-emerald-500/10 blur-[140px]" />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Details */}
@@ -150,7 +139,7 @@ export default function QuizLeagueOverviewPage() {
             <div className="flex items-center gap-2 mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-primary dark:bg-emerald-400" />
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary dark:text-emerald-400">
-                Ethereum Protocol Track // Week {week?.weekNumber || 1} Tournament
+                Ethereum Protocol Track · Week {week?.weekNumber || 1}
               </span>
             </div>
 
@@ -160,8 +149,8 @@ export default function QuizLeagueOverviewPage() {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-muted-foreground text-sm sm:text-base mb-6 max-w-xl leading-relaxed">
-              {week?.description || 'Daily hands-on Ethereum challenges. Verify your protocol knowledge on EVM opcodes, L2 rollups, and smart contracts to climb the weekly championship leaderboard.'}
+            <p className="text-muted-foreground text-sm sm:text-base mb-6 max-w-2xl leading-relaxed">
+              {week?.description || 'Daily Ethereum challenges you can finish in a few minutes. Test yourself on EVM opcodes, L2 rollups, and smart contracts to climb the weekly leaderboard.'}
             </p>
 
             {/* Quick Metrics Bar (Clean pills, no rigid boxes) */}
@@ -238,7 +227,7 @@ export default function QuizLeagueOverviewPage() {
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div>
             <h2 className="text-lg font-bold text-foreground font-display flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-emerald-500" />
+              <Zap className="w-4 h-4 text-emerald-500" />
               Today&apos;s Protocol Challenge
             </h2>
             <p className="text-xs text-muted-foreground">Fresh curriculum questions released every 24 hours.</p>

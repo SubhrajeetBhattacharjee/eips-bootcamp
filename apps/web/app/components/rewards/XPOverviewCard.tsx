@@ -14,11 +14,8 @@ export const XPOverviewCard: React.FC<XPOverviewCardProps> = ({ data }) => {
 
   return (
     <div className="relative mb-8">
-      {/* Background Glow */}
-      <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/10 via-transparent to-emerald-600/5 rounded-2xl blur-xl" />
-
       {/* Main Card */}
-      <div className="relative bg-gradient-to-br from-slate-100/90 via-slate-200/70 to-slate-300/50 dark:from-slate-800/80 dark:via-slate-900/60 dark:to-slate-900/40 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-8 shadow-xl">
+      <div className="relative bg-card border-2 border-[#dcdad3] dark:border-white/15 rounded-2xl p-8 shadow-[5px_5px_0px_#0e7955] dark:shadow-[5px_5px_0px_rgba(97,217,185,0.25)]">
         {/* Grid of Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {/* Your Balance */}

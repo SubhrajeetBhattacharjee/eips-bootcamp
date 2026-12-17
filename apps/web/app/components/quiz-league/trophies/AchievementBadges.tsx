@@ -6,15 +6,9 @@ interface BadgeProps {
   glow?: boolean;
 }
 
-export const PerfectScoreBadge: React.FC<BadgeProps> = ({ className = '', size = 96, glow = true }) => {
+export const PerfectScoreBadge: React.FC<BadgeProps> = ({ className = '', size = 96 }) => {
   return (
     <div className={`relative inline-flex items-center justify-center ${className}`}>
-      {glow && (
-        <div
-          className="absolute inset-0 rounded-full bg-amber-400/25 blur-xl pointer-events-none scale-125"
-          style={{ width: size, height: size }}
-        />
-      )}
       <svg
         width={size}
         height={size}
@@ -80,15 +74,9 @@ export const PerfectScoreBadge: React.FC<BadgeProps> = ({ className = '', size =
   );
 };
 
-export const StreakBadge: React.FC<BadgeProps> = ({ className = '', size = 96, glow = true }) => {
+export const StreakBadge: React.FC<BadgeProps> = ({ className = '', size = 96 }) => {
   return (
     <div className={`relative inline-flex items-center justify-center ${className}`}>
-      {glow && (
-        <div
-          className="absolute inset-0 rounded-full bg-violet-500/25 blur-xl pointer-events-none scale-125"
-          style={{ width: size, height: size }}
-        />
-      )}
       <svg
         width={size}
         height={size}
@@ -159,15 +147,9 @@ export const StreakBadge: React.FC<BadgeProps> = ({ className = '', size = 96, g
   );
 };
 
-export const QuizMasterBadge: React.FC<BadgeProps> = ({ className = '', size = 96, glow = true }) => {
+export const QuizMasterBadge: React.FC<BadgeProps> = ({ className = '', size = 96 }) => {
   return (
     <div className={`relative inline-flex items-center justify-center ${className}`}>
-      {glow && (
-        <div
-          className="absolute inset-0 rounded-full bg-amber-500/20 blur-xl pointer-events-none scale-125"
-          style={{ width: size, height: size }}
-        />
-      )}
       <svg
         width={size}
         height={size}
@@ -216,15 +198,9 @@ export const QuizMasterBadge: React.FC<BadgeProps> = ({ className = '', size = 9
   );
 };
 
-export const EthshalaScholarBadge: React.FC<BadgeProps> = ({ className = '', size = 96, glow = true }) => {
+export const EthshalaScholarBadge: React.FC<BadgeProps> = ({ className = '', size = 96 }) => {
   return (
     <div className={`relative inline-flex items-center justify-center ${className}`}>
-      {glow && (
-        <div
-          className="absolute inset-0 rounded-full bg-violet-400/25 blur-xl pointer-events-none scale-125"
-          style={{ width: size, height: size }}
-        />
-      )}
       <svg
         width={size}
         height={size}

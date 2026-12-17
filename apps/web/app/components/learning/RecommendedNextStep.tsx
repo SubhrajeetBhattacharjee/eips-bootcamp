@@ -19,9 +19,7 @@ export const RecommendedNextStep = ({ nextStep }: { nextStep?: any }) => {
   }
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-6 flex flex-col h-full hover:border-emerald-500/20 transition-all duration-300 relative overflow-hidden group">
-      {/* Background glow */}
-      <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl group-hover:bg-emerald-500/10 transition-colors duration-500" />
+    <div className="bg-card border border-border rounded-2xl p-6 flex flex-col h-full relative overflow-hidden">
       
       <h3 className="text-foreground font-bold text-base mb-6 relative z-10">Recommended Next Step</h3>
 

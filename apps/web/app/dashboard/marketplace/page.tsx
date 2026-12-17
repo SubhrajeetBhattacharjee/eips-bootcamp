@@ -106,10 +106,10 @@ function MarketplaceContent() {
                 <ShoppingCart size={16} />
                 MARKETPLACE
               </div>
-              <h1 className="text-4xl font-bold mb-3 bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+              <h1 className="text-4xl font-black mb-3 text-foreground tracking-tight">
                 Module Marketplace
               </h1>
-              <p className="text-muted-foreground text-lg max-w-1xl">
+              <p className="text-muted-foreground text-lg max-w-3xl">
                 Browse our curated selection of Ethereum and Web3 modules. Add modules to your cart and start learning.
               </p>
             </div>
@@ -184,7 +184,7 @@ function MarketplaceContent() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-24 border border-border/50 rounded-2xl bg-accent/5 backdrop-blur-sm">
+              <div className="text-center py-24 border-2 border-[#dcdad3] dark:border-white/15 rounded-2xl bg-card shadow-[5px_5px_0px_#0e7955] dark:shadow-[5px_5px_0px_rgba(97,217,185,0.25)]">
                 <div className="w-16 h-16 rounded-full bg-accent/50 flex items-center justify-center mx-auto mb-6 border border-border">
                   <BookOpen size={32} className="text-muted-foreground" />
                 </div>

@@ -9,24 +9,15 @@ export default function DailyQuizDirectory() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Instant cache-first load (SWR pattern)
     try {
-      const cached = sessionStorage.getItem('ethshala_quiz_overview');
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        setData(parsed);
-        setLoading(false);
-      }
+      sessionStorage.removeItem('ethshala_quiz_overview');
     } catch {}
 
-    fetch('/api/quiz-league/dashboard')
+    fetch('/api/quiz-league/dashboard', { cache: 'no-store' })
       .then((res) => res.json())
       .then((json) => {
         if (!json.error) {
           setData(json);
-          try {
-            sessionStorage.setItem('ethshala_quiz_overview', JSON.stringify(json));
-          } catch {}
         }
       })
       .catch((err) => console.error(err))
@@ -105,7 +96,7 @@ export default function DailyQuizDirectory() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                    Day {quiz.dayIndex} — {quiz.dayName}
+                    Day {quiz.dayIndex}: {quiz.dayName}
                   </span>
                   {isCompleted ? (
                     <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">

@@ -88,11 +88,32 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unable to verify transaction on this network' }, { status: 502 });
     }
 
-    if (receipt.status !== 'success') {
+    if (receipt.status !== 'success' || receipt.blockNumber == null) {
       return NextResponse.json({ error: 'Transaction did not succeed on-chain' }, { status: 400 });
     }
     if (transaction.to?.toLowerCase() !== TREASURY_ADDRESS.toLowerCase()) {
       return NextResponse.json({ error: 'Payment was not sent to the platform treasury' }, { status: 400 });
+    }
+
+    // If user signed in with or linked an Ethereum wallet, ensure payer matches their verified address
+    const dbUser = await prisma.user.findUnique({
+      where: { id: user.id },
+      select: {
+        walletAddress: true,
+        accounts: {
+          where: { providerId: 'wallet' },
+          select: { providerId: true },
+        },
+      },
+    });
+    if (
+      dbUser?.walletAddress &&
+      transaction.from?.toLowerCase() !== dbUser.walletAddress.toLowerCase()
+    ) {
+      return NextResponse.json(
+        { error: 'Transaction sender does not match your linked Ethereum wallet' },
+        { status: 403 },
+      );
     }
 
     const priceResponse = await fetch(
@@ -121,33 +142,44 @@ export async function POST(request: Request) {
       chainId,
       chainName: chainConfig.chain.name,
       txHash: normalizedHash,
+      from: transaction.from,
       to: transaction.to,
       valueWei: transaction.value.toString(),
     });
 
-    await prisma.$transaction(async (tx) => {
-      await tx.verification.create({
-        data: {
-          identifier: replayCheckKey,
-          value: auditData,
-          expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
-        },
-      });
+    await prisma.$transaction(
+      async (tx) => {
+        const replayHit = await tx.verification.findFirst({
+          where: { identifier: { in: [replayCheckKey, legacyReplayCheckKey] } },
+        });
+        if (replayHit) {
+          throw new Error('REPLAY_CONFLICT');
+        }
 
-      await tx.moduleSubscription.upsert({
-        where: {
-          userId_moduleId: {
+        await tx.verification.create({
+          data: {
+            identifier: replayCheckKey,
+            value: auditData,
+            expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+          },
+        });
+
+        await tx.moduleSubscription.upsert({
+          where: {
+            userId_moduleId: {
+              userId: user.id,
+              moduleId,
+            },
+          },
+          update: {},
+          create: {
             userId: user.id,
             moduleId,
           },
-        },
-        update: {},
-        create: {
-          userId: user.id,
-          moduleId,
-        },
-      });
-    });
+        });
+      },
+      { isolationLevel: 'Serializable' },
+    );
 
     fetch(`${getApiBaseUrl()}/bootcamp/modules/${moduleId}/subscribe`, {
       method: 'POST',
@@ -167,7 +199,13 @@ export async function POST(request: Request) {
       explorerUrl: `${chainConfig.explorer}/tx/${txHash}`,
       moduleTitle: moduleItem.title,
     });
-  } catch (error) {
+  } catch (error: any) {
+    if (error?.message === 'REPLAY_CONFLICT' || error?.code === 'P2002') {
+      return NextResponse.json(
+        { error: 'This on-chain transaction has already been credited' },
+        { status: 409 },
+      );
+    }
     console.error('Crypto payment verification error:', error);
     return NextResponse.json({ error: 'Verification failed' }, { status: 500 });
   }

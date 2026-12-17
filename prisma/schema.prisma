@@ -45,6 +45,7 @@ model User {
   quizAttempts              QuizAttempt[]
   quizWeeklyScores          QuizWeeklyScore[]
   quizNftRewards            QuizNFTReward[]
+  arcadeSessions            ArcadeSession[]
 }
 
 model Profile {
@@ -936,3 +937,32 @@ model QuizNFTReward {
   @@index([winnerId])
   @@index([status])
 }
+
+model ArcadeSession {
+  id               String   @id @default(cuid())
+  userId           String
+  gameId           String   // "protocol-memory" | "whack-a-scam"
+  difficulty       String   // "easy" | "medium" | "hard"
+  score            Int
+  status           String   @default("COMPLETED") // "COMPLETED" | "GAME_OVER"
+  durationSeconds  Int      @default(0)
+  moves            Int?     // For Protocol Memory
+  accuracy         Float    @default(0.0)
+  reactionTimeMs   Int?     // For Whack-a-Scam (avg reaction time)
+  scamsWhacked     Int?     // For Whack-a-Scam
+  scamsMissed      Int?     // For Whack-a-Scam
+  incorrectClicks  Int?     // For Whack-a-Scam
+  maxCombo         Int      @default(0)
+  telemetry        Json?    // Serialized match breakdowns / threat history
+  clientSessionId  String?  @unique // Idempotency key preventing replay attacks / duplicate submission
+  createdAt        DateTime @default(now())
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([gameId])
+  @@index([userId, gameId])
+  @@index([score])
+  @@index([createdAt])
+}
+

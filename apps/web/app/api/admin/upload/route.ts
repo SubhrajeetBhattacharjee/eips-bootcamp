@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
+import path from "path";
 import { auth } from '@/app/lib/auth';
 import { headers } from 'next/headers';
+
+const ALLOWED_ADMIN_UPLOAD_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.pdf']);
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
 
 export async function POST(req: NextRequest) {
   try {
@@ -25,6 +29,14 @@ export async function POST(req: NextRequest) {
 
     if (!file) {
       return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
+    }
+
+    const ext = path.extname(file.name).toLowerCase();
+    if (!ALLOWED_ADMIN_UPLOAD_EXT.has(ext)) {
+      return NextResponse.json({ error: "Unsupported file type" }, { status: 400 });
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      return NextResponse.json({ error: "File exceeds 10 MB limit" }, { status: 400 });
     }
 
     const bytes = await file.arrayBuffer();

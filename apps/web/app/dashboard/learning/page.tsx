@@ -38,7 +38,7 @@ export default function LearningPage() {
       <DashboardShell>
         <div className="flex items-center justify-center h-96">
           <div className="w-full flex items-center justify-center py-20">
-            <LoadingScreen text="LOADING LEARNING MODULE..." fullScreen={false} />
+            <LoadingScreen text="Loading your learning module..." fullScreen={false} />
           </div>
         </div>
       </DashboardShell>

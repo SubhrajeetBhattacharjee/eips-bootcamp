@@ -206,7 +206,7 @@ function RejectedCard() {
         Application not approved this cycle.
       </h3>
       <p className="text-foreground/45 text-sm max-w-sm mx-auto leading-relaxed">
-        Don&apos;t worry — keep learning and building. You can reapply in a future
+        Don&apos;t worry. Keep learning and building. You can reapply in a future
         cycle. Every application improves your chances.
       </p>
 

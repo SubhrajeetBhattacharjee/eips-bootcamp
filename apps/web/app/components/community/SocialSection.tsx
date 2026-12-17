@@ -40,10 +40,6 @@ export function SocialSection() {
         }
       }}
     >
-      {/* Background glow */}
-      <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-[#075945]/10 blur-[140px]" />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#f8bd36]/10 blur-[140px]" />
-
       {/* Header */}
       <div className="relative z-10 mx-auto mb-14 max-w-2xl text-center">
         <div className="mb-3 flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#075945]">

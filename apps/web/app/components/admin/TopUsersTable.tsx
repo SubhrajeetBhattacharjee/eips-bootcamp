@@ -2,7 +2,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, Flame } from 'lucide-react';
+import { ArrowRight, Flame, Trophy } from 'lucide-react';
 import { TopUser } from '@/app/lib/admin';
 
 interface TopUsersTableProps {
@@ -51,11 +51,10 @@ function RankBadge({ rank }: { rank: number }) {
   if (rank === 1) {
     return (
       <div className="
-        w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-orange-600
-        flex items-center justify-center text-foreground font-bold text-sm
-        shadow-lg shadow-amber-500/50
+        w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40
+        flex items-center justify-center text-amber-500 font-bold text-sm
       ">
-        🏆
+        <Trophy className="w-4 h-4" />
       </div>
     );
   }
@@ -94,7 +93,7 @@ function RankBadge({ rank }: { rank: number }) {
 
 export function TopUsersTable({ users }: TopUsersTableProps) {
   return (
-    <div className="rounded-xl border border-emerald-500/20 bg-background/40 backdrop-blur-xl overflow-hidden shadow-lg shadow-emerald-500/10">
+    <div className="rounded-2xl border-2 border-[#dcdad3] dark:border-white/15 bg-card overflow-hidden shadow-[4px_4px_0px_#0e7955] dark:shadow-[4px_4px_0px_rgba(97,217,185,0.2)]">
       {/* Header */}
       <div className="flex items-center justify-between p-6 border-b border-emerald-500/10">
         <h3 className="text-foreground font-semibold text-lg">Top Users by XP</h3>

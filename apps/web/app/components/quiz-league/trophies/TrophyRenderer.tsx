@@ -46,7 +46,7 @@ export const TrophyRenderer: React.FC<TrophyRendererProps> = ({
   type,
   size = 'md',
   className = '',
-  glow = true,
+  glow = false,
 }) => {
   const pixelSize = typeof size === 'number' ? size : sizeMap[size] || 64;
   const [imgFailed, setImgFailed] = useState(false);
@@ -59,21 +59,6 @@ export const TrophyRenderer: React.FC<TrophyRendererProps> = ({
         className={`relative inline-flex items-center justify-center ${className}`}
         style={{ width: pixelSize, height: pixelSize }}
       >
-        {glow && (
-          <div
-            className="absolute inset-0 rounded-full blur-xl opacity-40 pointer-events-none"
-            style={{
-              background:
-                type === 'CHAMPION'
-                  ? 'radial-gradient(circle, #f59e0b 0%, transparent 70%)'
-                  : type === 'RUNNER_UP'
-                  ? 'radial-gradient(circle, #cbd5e1 0%, transparent 70%)'
-                  : type === 'THIRD_PLACE'
-                  ? 'radial-gradient(circle, #d97706 0%, transparent 70%)'
-                  : 'radial-gradient(circle, #10b981 0%, transparent 70%)',
-            }}
-          />
-        )}
         <Image
           src={targetPng}
           alt={type}

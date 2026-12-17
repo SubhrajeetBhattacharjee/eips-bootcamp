@@ -34,30 +34,16 @@ export const RewardCard: React.FC<RewardCardProps> = ({
       onMouseLeave={() => setIsHovered(false)}
       className="group relative h-full flex flex-col"
     >
-      {/* Glow Effect on Hover */}
-      {isHovered && (
-        <div className="absolute -inset-2 bg-gradient-to-br from-emerald-600/20 to-emerald-500/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-      )}
-
       {/* Card */}
-      <div className="relative h-full bg-card/90 dark:bg-slate-900/80 backdrop-blur-xl border border-emerald-500/20 group-hover:border-emerald-500/40 rounded-2xl p-6 transition-all duration-300 flex flex-col shadow-lg overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-
+      <div className="relative h-full bg-card border-2 border-[#dcdad3] dark:border-white/15 group-hover:border-[#075945] dark:group-hover:border-[#61d9b9] rounded-2xl p-6 transition-all duration-200 flex flex-col shadow-[4px_4px_0px_#0e7955] dark:shadow-[4px_4px_0px_rgba(97,217,185,0.25)] group-hover:-translate-y-0.5 overflow-hidden">
         {/* Badge */}
         <div className={`relative inline-flex w-fit mb-4 px-3 py-1 rounded-full border text-xs font-bold uppercase tracking-wider ${badgeStyle.bg} ${badgeStyle.text} ${badgeStyle.border}`}>
           {reward.badge}
         </div>
 
         {/* Image/Icon Area */}
-        <div className="relative mb-6 h-32 lg:h-36 flex items-center justify-center bg-accent/40 dark:bg-slate-800/40 border border-emerald-500/10 rounded-xl group-hover:border-emerald-500/30 transition-all duration-300">
-          <div
-            className="text-5xl lg:text-6xl filter drop-shadow-md transition-transform duration-300 group-hover:scale-110"
-            style={{
-              textShadow: '0 0 20px rgba(16, 185, 129, 0.25)',
-            }}
-          >
+        <div className="relative mb-6 h-32 lg:h-36 flex items-center justify-center bg-[#f7f8f2] dark:bg-[#06100e] border border-border rounded-xl transition-all duration-200">
+          <div className="text-5xl lg:text-6xl transition-transform duration-300 group-hover:scale-110">
             {reward.image}
           </div>
         </div>
@@ -87,7 +73,7 @@ export const RewardCard: React.FC<RewardCardProps> = ({
             disabled={!isRedeemable}
             className={`w-full py-3 rounded-xl font-bold uppercase text-xs tracking-wider transition-all duration-200 ${
               isRedeemable
-                ? 'bg-emerald-500 hover:bg-emerald-400 text-black shadow-md shadow-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/30 hover:-translate-y-0.5 cursor-pointer'
+                ? 'bg-[#064a3a] hover:bg-[#043328] dark:bg-[#61d9b9] dark:hover:bg-[#48d6b2] text-white dark:text-[#06100e] shadow-md hover:-translate-y-0.5 cursor-pointer'
                 : 'bg-muted text-muted-foreground cursor-not-allowed opacity-50'
             }`}
           >

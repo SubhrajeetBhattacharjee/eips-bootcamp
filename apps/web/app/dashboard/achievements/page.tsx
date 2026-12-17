@@ -51,7 +51,7 @@ export default function AchievementsPage() {
   }, [isPending, isSignedIn, user?.id, router, loadAchievements]);
 
   if (isPending || (loading && !data)) {
-    return <LoadingScreen text="Synchronizing protocol achievements..." />;
+    return <LoadingScreen text="Loading your achievements..." />;
   }
 
   if (error || !data) {

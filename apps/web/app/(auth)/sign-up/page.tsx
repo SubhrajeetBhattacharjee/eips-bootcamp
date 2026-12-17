@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { Mail, Lock, User, Eye, EyeOff, ArrowRight, AlertCircle, RefreshCw, CheckCircle2 } from "lucide-react";
 import { linkReferral } from '@/app/actions/referrals';
 import { toast } from 'sonner';
+import { WalletLoginButton } from '@/app/components/auth/WalletLoginButton';
 
 export default function SignUp() {
   const [email, setEmail] = useState('');
@@ -141,6 +142,13 @@ export default function SignUp() {
         )}
       </button>
 
+      {/* Wallet Sign Up */}
+      <WalletLoginButton
+        label="Sign up with Ethereum Wallet"
+        disabled={loadingGoogle || loading}
+        onError={setError}
+      />
+
       {/* Divider */}
       <div className="my-5 flex items-center gap-3">
         <div className="h-px bg-gray-200 flex-1" />
@@ -219,11 +227,11 @@ export default function SignUp() {
         <div className="py-1 space-y-1 text-[11px] text-[#666]">
           <div className="flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#075945] shrink-0" />
-            <span>Full curriculum access &amp; hands-on contract sandboxes</span>
+            <span>Daily Ethereum quizzes, arcade games &amp; XP rewards</span>
           </div>
           <div className="flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#075945] shrink-0" />
-            <span>Earn verified on-chain completion credentials</span>
+            <span>Track course progress &amp; earn verified certificates</span>
           </div>
         </div>
 

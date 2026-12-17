@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, CheckCircle2, ChevronRight, Code2, Sparkles, Terminal } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronRight, Code2, Terminal } from 'lucide-react';
 import { gsap } from 'gsap';
 
 interface Stage {
@@ -28,7 +28,7 @@ const stages: Stage[] = [
       'Merkle Patricia tries and state storage internals',
       'Transaction encoding, signatures, and mempool propagation',
     ],
-    snippet: `// Ethereum State Transition: S' = APPLY(S, TX)
+    snippet: `/* Ethereum State Transition: S' = APPLY(S, TX) */
 function executeTx(state, transaction) {
   validateNonce(transaction.sender, transaction.nonce);
   deductGas(transaction.sender, transaction.maxFee);
@@ -47,7 +47,7 @@ function executeTx(state, transaction) {
       'ERC-4337 Account Abstraction and userOp bundles',
       'EIP-4844 Blob transactions and rollup data availability',
     ],
-    snippet: `// ERC-4337 UserOperation validation
+    snippet: `/* ERC-4337 UserOperation validation */
 struct UserOperation {
   address sender;
   uint256 nonce;
@@ -67,7 +67,7 @@ struct UserOperation {
       'Debugging EVM reverts using Foundry and Hardhat',
       'Peer-to-peer mentoring at university chapters',
     ],
-    snippet: `// Foundry Deployment Script
+    snippet: `# Foundry Deployment Script
 forge create src/ETHShalaBadge.sol:Badge \\
   --rpc-url https://rpc.sepolia.org \\
   --private-key $DEPLOYER_KEY`,
@@ -84,7 +84,7 @@ forge create src/ETHShalaBadge.sol:Badge \\
       'Drafting discussions on Ethereum Magicians forum',
       'Submitting pull requests to open-source Ethereum client repos',
     ],
-    snippet: `// ACD Discussion & Peer Review Checklist
+    snippet: `/* ACD Discussion & Peer Review Checklist */
 1. Review specification against security edge cases
 2. Benchmark client CPU & memory overhead
 3. Submit consensus test vectors to ethereum/tests`,
@@ -116,9 +116,7 @@ export function ContributorFlywheel() {
   const currentStage = stages[activeStep];
 
   return (
-    <div className="relative rounded-3xl border border-white/15 bg-gradient-to-b from-[#0a1a15] to-[#040907] p-6 sm:p-8 shadow-2xl overflow-hidden">
-      <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#61d9b9]/15 blur-[100px]" />
-
+    <div className="relative rounded-3xl border-2 border-white/15 bg-[#0a1a16] p-6 sm:p-8 shadow-[5px_5px_0px_#0e7955] overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between pb-6 border-b border-white/10">
         <div>
@@ -195,7 +193,7 @@ export function ContributorFlywheel() {
         <div className="rounded-xl border border-white/10 bg-black/70 p-3 overflow-x-auto font-mono text-[11px] text-[#61d9b9]/90">
           <div className="flex items-center gap-1.5 text-white/40 mb-2 pb-1.5 border-b border-white/10">
             <Terminal size={11} />
-            <span className="text-[10px] uppercase tracking-wider">Protocol Sandbox</span>
+            <span className="text-[10px] uppercase tracking-wider">Code Example</span>
           </div>
           <pre className="whitespace-pre overflow-x-auto leading-relaxed">{currentStage.snippet}</pre>
         </div>

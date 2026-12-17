@@ -74,6 +74,11 @@ export async function GET(request: Request) {
               email: true,
               image: true,
               walletAddress: true,
+              profile: {
+                select: {
+                  avatarUrl: true,
+                },
+              },
             },
           },
         },
@@ -164,7 +169,7 @@ function formatParticipant(scoreRecord: any, computedRank: number, currentUserId
     rank: computedRank,
     name: displayName,
     username: u.username ? (u.username.startsWith('@') ? u.username : `@${u.username}`) : `@${displayName.toLowerCase().replace(/\s+/g, '')}`,
-    avatarUrl: u.image || null,
+    avatarUrl: u.image || u.profile?.avatarUrl || null,
     walletAddress: u.walletAddress || null,
     shortenedWallet,
     totalPoints: scoreRecord.totalPoints,

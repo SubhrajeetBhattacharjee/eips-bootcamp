@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useSession } from '@/app/lib/auth-client';
 import { DashboardShell } from '@/app/components/dashboard/DashboardShell';
+import LoadingScreen from '@/app/components/ui/LoadingScreen';
 import {
   CreditCard,
   CheckCircle2,
@@ -99,9 +100,22 @@ function CheckoutContent() {
   }, []);
 
   // Wagmi Hooks
-  const { isConnected, chain } = useAccount();
+  const { address, isConnected, chain } = useAccount();
   const { switchChain, isPending: isSwitchingChain } = useSwitchChain();
   const { sendTransactionAsync, isPending: isSendingTx } = useSendTransaction();
+  const [accountWallet, setAccountWallet] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!user?.id) return;
+    fetch('/api/dashboard', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.user?.walletAddress) {
+          setAccountWallet(String(data.user.walletAddress).toLowerCase());
+        }
+      })
+      .catch(() => {});
+  }, [user?.id]);
 
   // Module state
   const [moduleData, setModuleData] = useState<any>(null);
@@ -176,7 +190,7 @@ function CheckoutContent() {
         if (!isCancelled) {
           const defaultModule = {
             id: moduleId || 'module-evm-genesis',
-            title: 'Ethereum Protocol & EVM Architecture Bootcamp',
+            title: 'Ethereum Protocol & EVM Architecture Course',
             description: 'Comprehensive curriculum covering EVM opcodes, Layer 2 scaling, account abstraction, and protocol auditing.',
             category: 'Core Protocol',
             price: 25,
@@ -352,8 +366,15 @@ function CheckoutContent() {
 
   // Crypto Payment Handler (Base, Polygon, Ethereum, Sepolia)
   const handleCryptoPayment = async () => {
-    if (!isConnected) {
-      toast.error('Please connect your Web3 wallet first.');
+    if (!isConnected || !address) {
+      toast.error('Please connect or sign in with your Web3 wallet first.');
+      return;
+    }
+
+    if (accountWallet && address.toLowerCase() !== accountWallet) {
+      toast.error(
+        `Connected wallet (${address.slice(0, 6)}...${address.slice(-4)}) does not match your account wallet (${accountWallet.slice(0, 6)}...${accountWallet.slice(-4)}). Please switch accounts in your wallet.`,
+      );
       return;
     }
 
@@ -435,10 +456,7 @@ function CheckoutContent() {
   if (loading) {
     return (
       <DashboardShell>
-        <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh] gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
-          <span className="text-xs font-mono text-muted-foreground">Preparing Secure Checkout...</span>
-        </div>
+        <LoadingScreen text="Preparing Secure Checkout..." fullScreen={false} />
       </DashboardShell>
     );
   }
@@ -474,7 +492,7 @@ function CheckoutContent() {
             <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
               Payment Confirmed & Verified
             </span>
-            <h1 className="text-3xl font-black text-foreground font-display">Welcome to the Cohort!</h1>
+            <h1 className="text-3xl font-black text-foreground font-display">Course Unlocked!</h1>
             <p className="text-sm text-muted-foreground max-w-md mx-auto">
               You are now enrolled in <strong>{moduleData.title}</strong>. All curriculum lessons, quizzes, and resources are unlocked.
             </p>
@@ -891,9 +909,7 @@ export default function CheckoutPage() {
     <React.Suspense
       fallback={
         <DashboardShell>
-          <div className="flex-1 flex items-center justify-center min-h-[60vh]">
-            <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
-          </div>
+          <LoadingScreen text="Preparing Secure Checkout..." fullScreen={false} />
         </DashboardShell>
       }
     >

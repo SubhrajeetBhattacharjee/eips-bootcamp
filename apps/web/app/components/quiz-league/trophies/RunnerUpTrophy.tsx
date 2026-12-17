@@ -6,15 +6,9 @@ interface TrophyProps {
   glow?: boolean;
 }
 
-export const RunnerUpTrophy: React.FC<TrophyProps> = ({ className = '', size = 150, glow = true }) => {
+export const RunnerUpTrophy: React.FC<TrophyProps> = ({ className = '', size = 150 }) => {
   return (
     <div className={`relative inline-flex items-center justify-center ${className}`}>
-      {glow && (
-        <div
-          className="absolute inset-0 rounded-full bg-blue-400/20 blur-xl pointer-events-none scale-110"
-          style={{ width: size, height: size }}
-        />
-      )}
       <svg
         width={size}
         height={size}

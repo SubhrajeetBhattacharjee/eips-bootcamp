@@ -151,9 +151,6 @@ export function EthereumCrystal() {
           strokeDasharray="3,3"
         />
       </svg>
-
-      {/* Subtle glow effect behind */}
-      <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/20 to-transparent rounded-full blur-3xl pointer-events-none" />
     </div>
   );
 }
